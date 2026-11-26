@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@theme {
+  /* Luxury Hospitality B2B Palette (Warm Alabaster + Deep Espresso + Copper-Bronze) */
+  --color-page: #faf7f5;
+  --color-card: #ffffff;
+  --color-sand: #f4eee9;
+  --color-peach: #fbf1eb;
+  --color-line: #eae0d7;
+  --color-ink: #2b1610;
+  --color-ink2: #6f5b52;
+
+  /* Deep Espresso Sidebar & Anchor Surfaces */
+  --color-espresso: #341a12;
+  --color-espresso-deep: #26120c;
+  --color-espresso-soft: #4a261b;
+  --color-espresso-line: #542d20;
+
+  /* Brand Copper-Terracotta & Bronze Accents */
+  --color-brand: #b8522e;
+  --color-brand-dark: #973f20;
+  --color-copper: #c97a42;
+
+  /* Semantic Status Tokens */
+  --color-ok: #15803d;
+  --color-ok-bg: #dcfce7;
+  --color-gold: #9a5b0c;
+  --color-gold-bg: #fef3c7;
+  --color-bad: #b91c1c;
+  --color-bad-bg: #fee2e2;
+  --color-info: #1d4ed8;
+  --color-info-bg: #eff6ff;
+
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Montserrat", "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+
+html, body, #root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-page);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.card-elevated {
+  box-shadow: 0 10px 30px -18px rgba(52, 26, 18, 0.14), 0 1px 2px rgba(52, 26, 18, 0.04);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+/* Telegram mavzusi (--tg-theme-*) bo'lsa o'sha, bo'lmasa KARVON brend ranglari. Asosiy tugma rangi brendniki. */
+:root {
+  --page: var(--tg-theme-secondary-bg-color, #faf7f2);
+  --card: var(--tg-theme-bg-color, #ffffff);
+  --text: var(--tg-theme-text-color, #2d140e);
+  --hint: var(--tg-theme-hint-color, #6b584c);
+  --line: color-mix(in srgb, var(--hint) 22%, transparent);
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-card: var(--card);
+  --color-ink: var(--text);
+  --color-hint: var(--hint);
+  --color-line: var(--line);
+  --color-brand: #c64320;
+  --color-brand-dark: #a63617;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "IBM Plex Mono", Menlo, Consolas, monospace;
+}
+
+html, body, #root { min-height: 100%; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.tnum { font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

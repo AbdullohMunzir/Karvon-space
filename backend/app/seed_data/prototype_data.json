@@ -1,0 +1,615 @@
+{
+  "regionPolygons": [
+    {
+      "hc": "uz-fa",
+      "regionKey": "fargona",
+      "d": "M 644.5 278.4 L 640.9 276.9 L 644.2 274.5 L 645.3 274.6 L 644.5 278.4 Z M 622.2 273.7 L 624.1 272.8 L 624.7 274.1 L 622.6 276.1 L 624.6 278.9 L 624.3 281.0 L 620.9 282.0 L 618.8 280.7 L 617.5 282.0 L 616.8 280.6 L 618.2 278.0 L 617.9 276.6 L 615.9 275.9 L 614.1 272.7 L 614.7 269.5 L 616.7 269.2 L 618.0 271.6 L 622.2 273.7 Z M 633.9 237.3 L 636.7 240.9 L 637.3 239.8 L 642.7 240.8 L 645.1 243.5 L 653.0 243.8 L 658.3 245.2 L 659.0 250.0 L 656.8 250.4 L 654.5 252.0 L 653.7 254.9 L 649.8 257.9 L 650.0 259.2 L 652.4 261.2 L 645.7 261.5 L 643.8 265.0 L 641.5 267.0 L 640.2 266.9 L 638.8 262.3 L 637.4 262.4 L 637.0 264.8 L 632.7 264.2 L 631.2 262.3 L 628.2 261.0 L 625.3 261.1 L 623.5 260.2 L 622.4 263.1 L 616.9 263.1 L 614.8 263.6 L 613.6 265.1 L 609.6 265.7 L 604.5 267.7 L 601.5 268.1 L 599.9 267.1 L 598.4 263.0 L 596.4 261.2 L 594.2 261.7 L 591.6 260.9 L 592.0 259.2 L 590.6 256.6 L 592.1 254.8 L 594.6 254.0 L 596.4 251.2 L 604.3 243.9 L 606.7 241.4 L 608.7 241.2 L 610.3 239.6 L 613.4 240.1 L 617.5 239.5 L 615.4 242.8 L 623.4 245.9 L 624.2 245.7 L 627.9 240.7 L 633.9 237.3 Z"
+    },
+    {
+      "hc": "uz-tk",
+      "regionKey": "toshkent_city",
+      "d": "M 551.5 219.2 L 547.4 223.3 L 543.4 220.5 L 544.3 216.6 L 546.1 214.6 L 550.7 215.8 L 550.4 217.5 L 551.5 219.2 Z"
+    },
+    {
+      "hc": "uz-an",
+      "regionKey": "andijon",
+      "d": "M 655.1 223.9 L 658.6 222.5 L 659.7 220.2 L 661.4 222.0 L 665.2 222.6 L 665.6 224.5 L 668.0 225.0 L 671.1 228.3 L 674.1 228.8 L 678.7 227.8 L 680.2 228.1 L 680.5 230.2 L 685.1 227.2 L 687.1 228.6 L 690.4 228.4 L 689.7 230.9 L 684.9 233.7 L 681.9 236.1 L 678.2 237.7 L 677.4 242.4 L 674.3 242.6 L 674.1 244.8 L 671.8 246.2 L 669.1 244.7 L 666.5 244.3 L 663.8 242.1 L 662.8 242.7 L 663.7 246.9 L 666.2 249.2 L 666.0 251.6 L 664.6 253.0 L 660.7 251.5 L 659.0 250.0 L 658.3 245.2 L 653.0 243.8 L 645.1 243.5 L 642.7 240.8 L 637.3 239.8 L 636.7 240.9 L 633.9 237.3 L 634.9 236.2 L 633.7 233.9 L 635.7 231.6 L 639.3 230.2 L 645.0 229.3 L 649.9 230.0 L 654.5 228.8 L 655.1 223.9 Z"
+    },
+    {
+      "hc": "uz-ng",
+      "regionKey": "namangan",
+      "d": "M 633.9 237.3 L 627.9 240.7 L 624.2 245.7 L 623.4 245.9 L 615.4 242.8 L 617.5 239.5 L 613.4 240.1 L 610.3 239.6 L 608.7 241.2 L 606.7 241.4 L 604.3 243.9 L 604.5 241.9 L 599.6 240.7 L 599.1 238.5 L 601.9 239.6 L 601.6 238.3 L 592.1 229.6 L 591.6 223.8 L 589.7 221.4 L 590.2 217.6 L 588.9 217.1 L 588.8 215.2 L 591.0 210.9 L 596.5 207.4 L 599.2 208.2 L 601.5 211.5 L 601.8 216.5 L 602.4 217.9 L 604.5 217.2 L 607.9 219.6 L 611.9 219.4 L 615.5 220.6 L 617.8 222.7 L 617.7 219.3 L 619.2 218.8 L 621.8 222.1 L 622.8 219.9 L 625.5 221.8 L 626.3 219.4 L 625.2 211.1 L 625.8 210.6 L 629.4 212.6 L 631.4 211.1 L 632.8 205.7 L 631.0 202.9 L 632.7 200.0 L 634.0 200.6 L 634.0 205.3 L 636.9 204.6 L 641.5 210.6 L 642.4 216.2 L 646.2 215.8 L 648.4 217.4 L 650.9 215.2 L 653.3 216.3 L 655.1 223.9 L 654.5 228.8 L 649.9 230.0 L 645.0 229.3 L 639.3 230.2 L 635.7 231.6 L 633.7 233.9 L 634.9 236.2 L 633.9 237.3 Z"
+    },
+    {
+      "hc": "uz-ji",
+      "regionKey": "jizzax",
+      "d": "M 529.0 274.2 L 526.8 275.3 L 531.1 277.6 L 529.3 280.8 L 530.2 285.2 L 529.9 290.3 L 529.1 291.3 L 529.2 299.0 L 528.6 301.1 L 526.3 303.2 L 526.3 304.8 L 523.3 306.0 L 519.6 306.2 L 516.6 305.4 L 511.1 305.5 L 498.2 302.9 L 495.2 303.5 L 491.8 306.1 L 488.9 306.7 L 488.6 309.6 L 486.5 310.0 L 481.9 306.4 L 481.0 305.1 L 481.1 300.9 L 483.4 300.5 L 483.4 296.4 L 488.1 293.8 L 486.2 288.4 L 471.6 286.2 L 469.8 282.8 L 466.8 282.8 L 466.7 280.2 L 467.9 278.0 L 466.8 275.4 L 465.5 274.5 L 464.3 268.6 L 464.9 266.2 L 463.9 263.6 L 454.3 263.2 L 459.4 252.2 L 460.3 249.6 L 459.0 247.2 L 458.5 244.1 L 455.3 243.4 L 453.8 241.7 L 452.9 235.1 L 453.6 233.7 L 458.0 231.6 L 460.0 232.1 L 493.6 228.4 L 496.8 229.5 L 500.4 227.2 L 503.0 231.2 L 504.3 234.5 L 507.3 233.2 L 506.8 235.8 L 507.6 236.7 L 506.5 242.5 L 503.4 245.7 L 506.3 246.7 L 509.7 249.7 L 513.8 252.2 L 513.4 254.7 L 510.5 255.8 L 510.4 258.7 L 512.4 259.3 L 508.7 269.4 L 509.3 273.1 L 518.7 272.9 L 529.4 269.5 L 528.5 273.4 L 529.0 274.2 Z"
+    },
+    {
+      "hc": "uz-si",
+      "regionKey": "sirdaryo",
+      "d": "M 531.1 277.6 L 539.6 275.3 L 541.4 276.4 L 541.6 279.1 L 538.1 279.0 L 535.7 280.8 L 534.1 278.9 L 534.9 282.9 L 538.5 287.2 L 537.2 289.0 L 534.6 284.1 L 533.6 284.1 L 535.2 287.6 L 533.9 291.1 L 531.5 289.2 L 529.9 290.3 L 530.2 285.2 L 529.3 280.8 L 531.1 277.6 Z M 544.6 271.6 L 542.6 271.0 L 536.7 272.3 L 534.8 273.5 L 531.8 273.4 L 529.0 274.2 L 528.5 273.4 L 529.4 269.5 L 518.7 272.9 L 509.3 273.1 L 508.7 269.4 L 512.4 259.3 L 510.4 258.7 L 510.5 255.8 L 513.4 254.7 L 513.8 252.2 L 521.1 255.5 L 523.4 253.8 L 525.9 254.5 L 526.9 251.2 L 526.1 248.9 L 524.5 248.2 L 523.6 243.3 L 524.1 239.6 L 526.9 237.5 L 528.8 239.1 L 530.5 242.4 L 533.3 242.9 L 538.8 248.5 L 539.0 250.1 L 540.9 249.5 L 540.3 250.9 L 542.5 250.5 L 544.6 253.3 L 543.7 257.0 L 545.7 259.9 L 544.6 262.2 L 544.2 266.6 L 545.2 269.0 L 544.6 271.6 Z"
+    },
+    {
+      "hc": "uz-ta",
+      "regionKey": "toshkent",
+      "d": "M 591.0 210.9 L 588.8 215.2 L 588.9 217.1 L 590.2 217.6 L 589.7 221.4 L 591.6 223.8 L 592.1 229.6 L 588.6 229.0 L 588.1 234.1 L 586.2 236.7 L 580.1 240.3 L 576.9 243.2 L 570.3 245.9 L 567.5 249.0 L 564.6 249.9 L 558.6 243.8 L 555.9 242.7 L 553.0 244.0 L 551.7 246.5 L 552.1 252.2 L 549.3 253.6 L 548.1 255.6 L 549.7 257.9 L 552.7 263.9 L 552.9 267.3 L 549.3 267.4 L 549.6 268.7 L 552.4 271.0 L 552.5 272.1 L 549.3 272.9 L 544.6 271.6 L 545.2 269.0 L 544.2 266.6 L 544.6 262.2 L 545.7 259.9 L 543.7 257.0 L 544.6 253.3 L 542.5 250.5 L 540.3 250.9 L 540.9 249.5 L 539.0 250.1 L 538.8 248.5 L 533.3 242.9 L 530.5 242.4 L 528.8 239.1 L 526.9 237.5 L 528.9 235.8 L 530.0 232.0 L 533.3 229.5 L 534.6 227.3 L 536.8 226.6 L 540.1 223.8 L 540.3 219.2 L 539.3 216.8 L 545.7 211.9 L 547.8 211.9 L 549.7 210.7 L 551.9 210.9 L 551.7 207.4 L 554.6 205.8 L 559.6 200.8 L 564.3 199.1 L 569.7 197.9 L 571.6 195.2 L 573.5 194.3 L 577.1 190.8 L 579.3 186.4 L 581.9 184.2 L 582.8 181.3 L 587.6 178.1 L 589.4 179.1 L 590.6 181.1 L 593.3 180.7 L 595.2 175.8 L 597.0 172.2 L 599.6 172.4 L 602.1 171.3 L 606.5 167.0 L 608.8 167.1 L 614.2 170.2 L 615.5 170.5 L 615.1 172.3 L 611.0 174.5 L 606.3 178.7 L 601.7 179.8 L 601.4 184.4 L 599.9 185.8 L 596.4 186.5 L 592.1 190.7 L 589.0 196.3 L 584.9 199.6 L 579.4 203.5 L 578.7 204.8 L 580.9 206.9 L 586.1 207.1 L 591.0 210.9 Z"
+    },
+    {
+      "hc": "uz-bu",
+      "regionKey": "buxoro",
+      "d": "M 373.4 339.7 L 371.3 337.8 L 366.3 339.6 L 364.2 338.9 L 348.7 328.1 L 346.4 325.8 L 342.4 320.2 L 340.1 318.0 L 307.4 294.8 L 302.3 289.1 L 301.2 284.0 L 301.9 281.3 L 300.7 277.8 L 300.3 274.6 L 299.1 271.8 L 298.8 269.0 L 292.8 265.3 L 300.4 256.0 L 302.3 251.9 L 300.8 248.4 L 294.9 241.8 L 303.1 237.9 L 303.1 237.3 L 292.9 223.0 L 305.7 218.3 L 308.7 218.3 L 310.7 222.6 L 316.7 229.7 L 321.6 238.3 L 330.4 241.3 L 336.0 244.5 L 346.9 251.1 L 349.1 254.8 L 353.4 253.2 L 355.9 249.3 L 358.0 244.8 L 360.1 243.1 L 362.3 244.9 L 362.6 249.7 L 364.6 251.2 L 374.5 252.3 L 375.3 251.5 L 376.3 247.2 L 378.2 246.3 L 383.0 246.0 L 385.7 245.2 L 386.9 243.5 L 387.6 244.7 L 389.4 252.1 L 392.0 253.8 L 395.6 254.6 L 406.5 255.1 L 408.3 254.6 L 407.5 257.5 L 407.6 263.2 L 404.5 263.0 L 402.9 267.5 L 401.5 269.1 L 400.3 272.6 L 396.0 272.6 L 392.9 271.1 L 389.9 272.1 L 390.9 275.3 L 390.3 278.4 L 392.1 280.6 L 389.4 281.7 L 387.7 285.3 L 383.7 288.2 L 380.8 293.5 L 384.1 298.3 L 388.6 301.2 L 390.1 300.5 L 395.5 303.1 L 397.0 308.0 L 400.5 310.5 L 401.5 314.2 L 396.1 319.4 L 394.0 320.2 L 391.2 323.4 L 390.7 325.2 L 392.6 327.9 L 392.2 328.9 L 379.0 334.1 L 377.3 335.4 L 373.4 339.7 Z"
+    },
+    {
+      "hc": "uz-kh",
+      "regionKey": "xorazm",
+      "d": "M 294.9 241.8 L 300.8 248.4 L 302.3 251.9 L 300.4 256.0 L 292.8 265.3 L 290.4 260.8 L 289.7 257.9 L 287.7 255.2 L 285.5 247.1 L 285.1 240.9 L 281.9 235.6 L 273.9 229.6 L 267.3 227.2 L 265.2 227.4 L 264.3 230.1 L 260.4 233.7 L 257.6 233.1 L 253.9 230.4 L 249.5 231.3 L 247.8 229.5 L 245.3 228.8 L 238.1 229.1 L 233.7 230.4 L 231.5 230.4 L 229.2 229.2 L 225.2 225.5 L 217.9 221.5 L 216.7 219.3 L 217.3 215.5 L 220.8 212.3 L 217.2 205.8 L 216.9 204.1 L 218.8 202.2 L 223.2 203.7 L 223.8 201.7 L 220.4 198.4 L 221.3 196.9 L 220.7 195.1 L 223.4 194.4 L 226.1 192.4 L 231.8 194.4 L 231.9 197.5 L 234.9 203.5 L 238.5 204.6 L 239.4 207.2 L 241.4 210.3 L 249.7 218.2 L 251.5 218.9 L 253.8 221.4 L 257.3 222.6 L 260.1 226.8 L 263.2 227.0 L 264.7 224.3 L 266.6 222.9 L 269.2 222.8 L 276.1 224.6 L 281.5 228.0 L 287.6 234.8 L 291.8 241.7 L 294.9 241.8 Z"
+    },
+    {
+      "hc": "uz-qr",
+      "regionKey": "qoraqalpogiston",
+      "d": "M 292.9 223.0 L 303.1 237.3 L 303.1 237.9 L 294.9 241.8 L 291.8 241.7 L 287.6 234.8 L 281.5 228.0 L 276.1 224.6 L 269.2 222.8 L 266.6 222.9 L 264.7 224.3 L 263.2 227.0 L 260.1 226.8 L 257.3 222.6 L 253.8 221.4 L 251.5 218.9 L 249.7 218.2 L 241.4 210.3 L 239.4 207.2 L 238.5 204.6 L 234.9 203.5 L 231.9 197.5 L 231.8 194.4 L 226.1 192.4 L 223.4 194.4 L 220.7 195.1 L 221.3 196.9 L 220.4 198.4 L 218.6 196.2 L 213.0 194.7 L 212.7 192.7 L 215.5 191.7 L 214.8 187.4 L 215.2 185.3 L 217.1 184.2 L 216.9 182.8 L 214.6 181.6 L 211.4 177.6 L 205.1 177.0 L 197.6 177.9 L 194.8 177.4 L 193.5 175.8 L 190.9 175.2 L 189.4 173.7 L 188.4 168.3 L 185.4 165.3 L 182.5 166.1 L 177.4 164.5 L 175.2 162.2 L 168.0 152.8 L 166.5 153.4 L 165.8 157.4 L 163.5 159.1 L 159.9 158.3 L 156.2 156.6 L 150.7 158.7 L 151.1 160.9 L 156.6 164.3 L 160.8 172.7 L 162.7 175.3 L 159.8 176.1 L 158.8 175.3 L 159.0 171.1 L 157.1 168.9 L 153.6 167.1 L 149.7 167.1 L 148.5 165.3 L 145.6 165.4 L 142.3 168.2 L 143.1 171.1 L 141.1 176.2 L 138.8 177.7 L 139.6 179.4 L 132.1 180.9 L 131.3 176.6 L 128.1 173.9 L 126.6 173.6 L 123.7 171.0 L 120.7 171.5 L 117.8 173.4 L 116.5 175.6 L 110.9 190.3 L 106.5 192.9 L 106.8 198.5 L 106.1 203.4 L 107.6 207.8 L 107.6 212.2 L 109.3 215.7 L 112.4 217.2 L 109.3 219.2 L 106.6 222.3 L 98.9 220.1 L 69.6 216.2 L 84.3 40.8 L 84.4 40.7 L 136.4 28.4 L 153.5 24.3 L 172.4 20.0 L 174.4 20.8 L 172.7 26.5 L 167.9 32.6 L 165.7 39.7 L 160.9 49.5 L 160.2 54.4 L 162.8 62.0 L 162.0 64.6 L 159.6 68.2 L 160.2 71.9 L 161.7 73.5 L 164.7 73.8 L 169.9 70.3 L 175.7 62.8 L 175.5 61.2 L 172.7 61.0 L 173.9 57.8 L 175.8 57.6 L 177.1 59.9 L 178.9 59.0 L 177.7 56.6 L 178.2 53.9 L 177.8 49.9 L 179.4 49.6 L 180.8 45.2 L 175.6 47.8 L 174.6 46.0 L 176.3 42.4 L 180.8 38.2 L 178.5 35.8 L 177.7 30.9 L 177.8 28.2 L 179.3 24.5 L 202.2 41.6 L 199.4 47.3 L 197.5 49.8 L 196.6 53.1 L 194.1 56.8 L 192.8 60.3 L 193.8 64.7 L 197.6 69.5 L 203.7 76.2 L 207.2 79.1 L 206.7 82.5 L 205.1 83.6 L 203.0 87.7 L 203.5 89.1 L 211.6 88.4 L 216.4 85.8 L 217.5 84.1 L 215.5 82.9 L 216.6 80.4 L 220.2 80.0 L 221.2 76.2 L 220.8 72.2 L 219.4 65.8 L 222.1 61.5 L 222.4 56.3 L 255.1 79.6 L 256.6 81.8 L 257.2 86.6 L 259.2 89.9 L 266.7 98.4 L 287.2 122.6 L 288.6 123.2 L 292.2 129.6 L 294.0 131.3 L 303.4 134.0 L 303.7 135.3 L 294.0 153.2 L 284.8 170.4 L 282.8 174.9 L 281.9 185.8 L 286.6 194.9 L 278.3 199.7 L 277.8 201.7 L 292.9 223.0 Z"
+    },
+    {
+      "hc": "uz-nw",
+      "regionKey": "navoiy",
+      "d": "M 458.0 231.6 L 453.6 233.7 L 452.9 235.1 L 453.8 241.7 L 455.3 243.4 L 458.5 244.1 L 459.0 247.2 L 460.3 249.6 L 459.4 252.2 L 454.3 263.2 L 453.1 260.0 L 450.5 257.4 L 444.7 259.6 L 441.6 258.3 L 439.2 261.8 L 440.0 264.9 L 438.6 267.1 L 439.3 273.9 L 436.6 280.8 L 439.0 281.8 L 435.9 285.2 L 428.0 287.1 L 421.1 284.8 L 419.5 282.9 L 415.0 281.3 L 414.0 281.6 L 412.4 286.5 L 413.4 287.3 L 411.9 292.8 L 409.0 293.2 L 406.1 292.1 L 405.2 294.1 L 401.2 295.0 L 400.7 296.3 L 403.2 298.8 L 404.4 302.8 L 403.2 307.2 L 405.8 312.8 L 405.1 313.2 L 401.5 314.2 L 400.5 310.5 L 397.0 308.0 L 395.5 303.1 L 390.1 300.5 L 388.6 301.2 L 384.1 298.3 L 380.8 293.5 L 383.7 288.2 L 387.7 285.3 L 389.4 281.7 L 392.1 280.6 L 390.3 278.4 L 390.9 275.3 L 389.9 272.1 L 392.9 271.1 L 396.0 272.6 L 400.3 272.6 L 401.5 269.1 L 402.9 267.5 L 404.5 263.0 L 407.6 263.2 L 407.5 257.5 L 408.3 254.6 L 406.5 255.1 L 395.6 254.6 L 392.0 253.8 L 389.4 252.1 L 387.6 244.7 L 386.9 243.5 L 385.7 245.2 L 383.0 246.0 L 378.2 246.3 L 376.3 247.2 L 375.3 251.5 L 374.5 252.3 L 364.6 251.2 L 362.6 249.7 L 362.3 244.9 L 360.1 243.1 L 358.0 244.8 L 355.9 249.3 L 353.4 253.2 L 349.1 254.8 L 346.9 251.1 L 336.0 244.5 L 330.4 241.3 L 321.6 238.3 L 316.7 229.7 L 310.7 222.6 L 308.7 218.3 L 305.7 218.3 L 292.9 223.0 L 277.8 201.7 L 278.3 199.7 L 286.6 194.9 L 281.9 185.8 L 282.8 174.9 L 284.8 170.4 L 294.0 153.2 L 303.7 135.3 L 303.4 134.0 L 294.0 131.3 L 292.2 129.6 L 288.6 123.2 L 304.3 120.5 L 329.6 116.4 L 371.9 119.8 L 373.1 119.5 L 386.6 111.6 L 389.0 111.2 L 390.2 112.3 L 397.9 121.8 L 401.5 125.4 L 410.1 130.9 L 420.6 150.6 L 421.1 150.7 L 431.1 144.8 L 430.3 171.1 L 429.0 173.0 L 429.4 191.6 L 429.8 192.3 L 447.2 191.9 L 448.9 203.9 L 451.7 215.6 L 455.3 229.5 L 458.0 231.6 Z"
+    },
+    {
+      "hc": "uz-sa",
+      "regionKey": "samarqand",
+      "d": "M 486.5 310.0 L 485.8 312.4 L 485.0 319.3 L 484.0 319.5 L 475.1 317.7 L 473.1 317.7 L 472.2 319.8 L 466.8 319.7 L 466.8 316.9 L 465.8 314.9 L 458.9 313.9 L 456.7 315.1 L 455.2 317.3 L 452.5 318.5 L 447.8 315.9 L 441.7 317.5 L 436.9 320.1 L 433.0 319.5 L 432.2 315.9 L 428.1 312.6 L 426.4 309.3 L 423.9 309.5 L 423.8 311.1 L 421.6 312.7 L 405.8 312.8 L 403.2 307.2 L 404.4 302.8 L 403.2 298.8 L 400.7 296.3 L 401.2 295.0 L 405.2 294.1 L 406.1 292.1 L 409.0 293.2 L 411.9 292.8 L 413.4 287.3 L 412.4 286.5 L 414.0 281.6 L 415.0 281.3 L 419.5 282.9 L 421.1 284.8 L 428.0 287.1 L 435.9 285.2 L 439.0 281.8 L 436.6 280.8 L 439.3 273.9 L 438.6 267.1 L 440.0 264.9 L 439.2 261.8 L 441.6 258.3 L 444.7 259.6 L 450.5 257.4 L 453.1 260.0 L 454.3 263.2 L 463.9 263.6 L 464.9 266.2 L 464.3 268.6 L 465.5 274.5 L 466.8 275.4 L 467.9 278.0 L 466.7 280.2 L 466.8 282.8 L 469.8 282.8 L 471.6 286.2 L 486.2 288.4 L 488.1 293.8 L 483.4 296.4 L 483.4 300.5 L 481.1 300.9 L 481.0 305.1 L 481.9 306.4 L 486.5 310.0 Z"
+    },
+    {
+      "hc": "uz-qa",
+      "regionKey": "qashqadaryo",
+      "d": "M 484.0 319.5 L 483.9 322.9 L 485.0 323.8 L 489.5 325.2 L 492.5 325.2 L 496.4 327.7 L 496.4 332.7 L 491.4 334.2 L 490.7 335.8 L 492.5 340.6 L 492.7 344.0 L 491.7 347.3 L 488.2 346.1 L 486.5 347.3 L 484.5 351.8 L 481.1 354.0 L 478.1 358.3 L 477.3 363.1 L 472.8 367.1 L 468.9 368.9 L 466.6 373.7 L 462.2 378.2 L 460.8 383.2 L 459.7 383.9 L 459.2 382.6 L 456.5 381.2 L 452.2 380.9 L 447.1 378.9 L 444.1 375.8 L 440.4 374.6 L 436.9 372.3 L 434.4 372.0 L 430.6 370.3 L 428.2 370.7 L 425.5 372.8 L 423.0 373.1 L 420.4 372.3 L 405.1 362.6 L 396.4 355.0 L 393.8 353.5 L 388.4 351.6 L 383.5 348.9 L 375.5 342.5 L 373.4 339.7 L 377.3 335.4 L 379.0 334.1 L 392.2 328.9 L 392.6 327.9 L 390.7 325.2 L 391.2 323.4 L 394.0 320.2 L 396.1 319.4 L 401.5 314.2 L 405.1 313.2 L 405.8 312.8 L 421.6 312.7 L 423.8 311.1 L 423.9 309.5 L 426.4 309.3 L 428.1 312.6 L 432.2 315.9 L 433.0 319.5 L 436.9 320.1 L 441.7 317.5 L 447.8 315.9 L 452.5 318.5 L 455.2 317.3 L 456.7 315.1 L 458.9 313.9 L 465.8 314.9 L 466.8 316.9 L 466.8 319.7 L 472.2 319.8 L 473.1 317.7 L 475.1 317.7 L 484.0 319.5 Z"
+    },
+    {
+      "hc": "uz-su",
+      "regionKey": "surxondaryo",
+      "d": "M 459.7 383.9 L 460.8 383.2 L 462.2 378.2 L 466.6 373.7 L 468.9 368.9 L 472.8 367.1 L 477.3 363.1 L 478.1 358.3 L 481.1 354.0 L 484.5 351.8 L 486.5 347.3 L 488.2 346.1 L 491.7 347.3 L 492.7 344.0 L 492.5 340.6 L 490.7 335.8 L 491.4 334.2 L 496.4 332.7 L 497.1 333.3 L 502.9 333.7 L 506.7 332.2 L 509.3 333.1 L 511.8 332.3 L 515.0 337.2 L 515.4 339.2 L 513.6 341.6 L 511.6 342.1 L 512.2 344.5 L 510.8 346.8 L 511.5 349.5 L 511.9 354.2 L 513.2 356.2 L 513.8 359.1 L 517.2 363.5 L 523.1 367.6 L 524.3 370.9 L 523.1 376.4 L 520.7 381.8 L 516.0 384.0 L 514.7 389.0 L 511.1 395.2 L 507.3 399.9 L 505.9 402.8 L 504.9 407.8 L 506.1 413.5 L 504.9 419.1 L 504.1 417.6 L 499.1 416.2 L 495.8 417.5 L 494.9 415.5 L 493.3 415.4 L 490.0 418.3 L 485.8 420.0 L 484.1 419.9 L 482.9 417.5 L 479.6 415.8 L 478.5 413.1 L 474.9 411.1 L 469.6 412.1 L 464.6 412.6 L 463.1 413.5 L 459.0 412.5 L 456.4 412.8 L 455.5 411.2 L 457.3 408.7 L 455.1 405.3 L 455.9 400.4 L 455.6 392.8 L 460.1 384.9 L 459.7 383.9 Z"
+    }
+  ],
+  "regions": {
+    "toshkent_city": {
+      "name": "Toshkent sh.",
+      "x": 547,
+      "y": 219,
+      "lx": -11,
+      "ly": -10,
+      "px": -24,
+      "py": -48,
+      "lat": 41.31,
+      "lon": 69.28
+    },
+    "toshkent": {
+      "name": "Toshkent vil.",
+      "x": 586,
+      "y": 190,
+      "lx": 0,
+      "ly": -13,
+      "px": 0,
+      "py": -44,
+      "lat": 41.5,
+      "lon": 69.94
+    },
+    "sirdaryo": {
+      "name": "Sirdaryo",
+      "x": 532,
+      "y": 266,
+      "lx": 12,
+      "ly": 4,
+      "px": 0,
+      "py": 16,
+      "lat": 40.49,
+      "lon": 68.78
+    },
+    "jizzax": {
+      "name": "Jizzax",
+      "x": 495,
+      "y": 271,
+      "lx": 0,
+      "ly": -13,
+      "px": 10,
+      "py": 15,
+      "lat": 40.12,
+      "lon": 67.84
+    },
+    "samarqand": {
+      "name": "Samarqand",
+      "x": 446,
+      "y": 295,
+      "lx": -6,
+      "ly": 17,
+      "px": -4,
+      "py": -33,
+      "lat": 39.65,
+      "lon": 66.96
+    },
+    "navoiy": {
+      "name": "Navoiy",
+      "x": 388,
+      "y": 226,
+      "lx": 0,
+      "ly": 17,
+      "px": 0,
+      "py": -33,
+      "lat": 40.1,
+      "lon": 65.37
+    },
+    "buxoro": {
+      "name": "Buxoro",
+      "x": 356,
+      "y": 282,
+      "lx": 0,
+      "ly": 17,
+      "px": -6,
+      "py": -33,
+      "lat": 39.77,
+      "lon": 64.42
+    },
+    "qashqadaryo": {
+      "name": "Qashqadaryo",
+      "x": 444,
+      "y": 344,
+      "lx": 0,
+      "ly": 17,
+      "px": -40,
+      "py": -17,
+      "lat": 38.86,
+      "lon": 65.79
+    },
+    "surxondaryo": {
+      "name": "Surxondaryo",
+      "x": 496,
+      "y": 384,
+      "lx": 0,
+      "ly": 17,
+      "px": 40,
+      "py": -16,
+      "lat": 37.22,
+      "lon": 67.28
+    },
+    "xorazm": {
+      "name": "Xorazm",
+      "x": 254,
+      "y": 228,
+      "lx": 0,
+      "ly": 17,
+      "px": 0,
+      "py": -33,
+      "lat": 41.55,
+      "lon": 60.63
+    },
+    "qoraqalpogiston": {
+      "name": "Qoraqalpog‘iston",
+      "x": 168,
+      "y": 124,
+      "lx": 0,
+      "ly": 18,
+      "px": 0,
+      "py": -33,
+      "lat": 42.46,
+      "lon": 59.61
+    },
+    "namangan": {
+      "name": "Namangan",
+      "x": 620,
+      "y": 224,
+      "lx": -4,
+      "ly": -13,
+      "px": 0,
+      "py": -48,
+      "lat": 41,
+      "lon": 71.67
+    },
+    "andijon": {
+      "name": "Andijon",
+      "x": 666,
+      "y": 236,
+      "lx": 13,
+      "ly": 4,
+      "px": 18,
+      "py": -34,
+      "lat": 40.78,
+      "lon": 72.34
+    },
+    "fargona": {
+      "name": "Farg‘ona",
+      "x": 625,
+      "y": 265,
+      "lx": 0,
+      "ly": 18,
+      "px": 0,
+      "py": 25,
+      "lat": 40.38,
+      "lon": 71.78
+    }
+  },
+  "venues": [
+    {
+      "id": "v-tsh-1",
+      "name": "CAEx Uzbekistan (Central Asian Expo)",
+      "city": "Toshkent shahri",
+      "regionKey": "toshkent_city",
+      "address": "Milliy Bog‘ ko‘chasi, 1 (Yangi O‘zbekiston bog‘i yonida)",
+      "archType": "expo",
+      "archLabel": "Xalqaro Ko‘rgazma Markazi",
+      "powerKw": "800 kW • 12 000 m² Ekspo",
+      "formats": [
+        "Ko‘rgazma & Ekspo",
+        "Konferensiya & Forum"
+      ],
+      "capacity": 2500,
+      "zones": {
+        "conference": 2500,
+        "expoSqm": 12000,
+        "rooms": 300
+      },
+      "pricePerDay": 38000000,
+      "verified": true,
+      "featured": true,
+      "palette": [
+        "#15803D",
+        "#14532D",
+        "#DCFCE7"
+      ],
+      "specs": {
+        "hallSize": "12 000 m² pavilon + 8 ta forum zali",
+        "led": "14 × 5 m P2.5 4K LED + ro‘yxatga olish ekranlari",
+        "translation": "6 tilli sinxron tarjima kabinasi + 600 quloqchin",
+        "rooms": "180 ta asosiy hamkor xona (shuttle 10 daqiqa)",
+        "catering": "2 000 kishilik fudkort & VIP banket",
+        "connectivity": "10 Gbps Wi-Fi 6E + 800 kW 3-faza"
+      },
+      "bookedDays": [],
+      "pendingDays": [],
+      "addons": [
+        {
+          "id": "a-tsh1-catering",
+          "category": "Keytering",
+          "name": "2× Kofe-breyk + biznes tushlik",
+          "provider": "Tashkent Catering Group",
+          "price": 8800000,
+          "backupProvider": "Silk Road Banquets & Catering (Zaxira)",
+          "backupPrice": 9200000,
+          "vendorType": "catering"
+        },
+        {
+          "id": "a-tsh1-travel",
+          "category": "Transport",
+          "name": "6 ta VIP shuttle avtobus (aeroport/zal)",
+          "provider": "UzTrans Shuttle Fleet",
+          "price": 6000000,
+          "backupProvider": "Capital VIP Fleet (Zaxira)",
+          "backupPrice": 6400000,
+          "vendorType": "transport"
+        },
+        {
+          "id": "a-tsh1-expo-backup",
+          "category": "Ko‘rgazma stendlari",
+          "name": "Modulli ekspo stendlar + elektr/yoritish",
+          "provider": "Tashkent ProAV Reserve (Zaxira)",
+          "price": 17000000,
+          "vendorType": "expo_av",
+          "isBackup": true
+        }
+      ],
+      "maxKw": 800,
+      "partnerHotels": [
+        {
+          "id": "ph-tsh1-0",
+          "name": "CAEx Park Partner Hotel (Asosiy)",
+          "distanceKm": 0.8,
+          "totalRooms": 300,
+          "pricePerRoomNight": 620000
+        },
+        {
+          "id": "ph-tsh1-1",
+          "name": "Wyndham Tashkent Expo Partner Hotel",
+          "distanceKm": 1.9,
+          "totalRooms": 300,
+          "pricePerRoomNight": 650000
+        }
+      ]
+    },
+    {
+      "id": "v-sam-1",
+      "name": "Silk Road Samarkand Kongress Markazi",
+      "city": "Samarqand",
+      "regionKey": "samarqand",
+      "address": "Konigil turizm klasteri, Eshonobod ko‘chasi",
+      "archType": "congress",
+      "archLabel": "Kongress & Ekspo Markazi",
+      "powerKw": "240 kW • 2 400 m² Ekspo",
+      "formats": [
+        "Konferensiya & Forum",
+        "Ko‘rgazma & Ekspo",
+        "Korporativ Sayohat & Retret"
+      ],
+      "capacity": 950,
+      "zones": {
+        "conference": 950,
+        "expoSqm": 2400,
+        "rooms": 250
+      },
+      "pricePerDay": 24000000,
+      "verified": true,
+      "featured": true,
+      "palette": [
+        "#D94E28",
+        "#451914",
+        "#F2ECE1"
+      ],
+      "specs": {
+        "hallSize": "2 400 m² (bo‘linadigan 4 zal)",
+        "led": "10 × 4.5 m (P2.5 4K)",
+        "translation": "4 tilli sinxron tarjima + 400 quloqchin",
+        "rooms": "240 ta mehmonxona xonasi (5★)",
+        "catering": "1 000 kishilik banket & kofe-breyk",
+        "connectivity": "1 Gbps Wi-Fi 6 + 240 kW"
+      },
+      "bookedDays": [],
+      "pendingDays": [],
+      "addons": [
+        {
+          "id": "a-sam-catering",
+          "category": "Keytering",
+          "name": "2× Kofe-breyk + milliy biznes tushlik",
+          "provider": "Samarkand Hospitality Catering",
+          "price": 6200000,
+          "backupProvider": "Zarafshon Catering Servis (Zaxira)",
+          "backupPrice": 6600000,
+          "vendorType": "catering"
+        },
+        {
+          "id": "a-sam-travel",
+          "category": "Transport",
+          "name": "4 ta Mercedes Sprinter (vokzal/aeroport/zal)",
+          "provider": "Registon Shuttle Trans",
+          "price": 4800000,
+          "backupProvider": "Samarqand Express Logistics (Zaxira)",
+          "backupPrice": 5200000,
+          "vendorType": "transport"
+        },
+        {
+          "id": "a-sam-expo-backup",
+          "category": "Ko‘rgazma stendlari",
+          "name": "Modulli ekspo stendlar + elektr/yoritish",
+          "provider": "Samarkand Expo Reserve (Zaxira)",
+          "price": 11000000,
+          "vendorType": "expo_av",
+          "isBackup": true
+        }
+      ],
+      "maxKw": 240,
+      "partnerHotels": [
+        {
+          "id": "ph-sam-0",
+          "name": "Samarkand Regency Amir Temur (Asosiy)",
+          "distanceKm": 0,
+          "totalRooms": 250,
+          "pricePerRoomNight": 640000
+        },
+        {
+          "id": "ph-sam-1",
+          "name": "Savitsky Plaza Partner Hotel",
+          "distanceKm": 1.2,
+          "totalRooms": 250,
+          "pricePerRoomNight": 610000
+        }
+      ]
+    },
+    {
+      "id": "v-far-1",
+      "name": "Farg‘ona Business & Expo Pavilyoni",
+      "city": "Farg‘ona",
+      "regionKey": "fargona",
+      "address": "Ahmad al-Farg‘oniy ko‘chasi, 45",
+      "archType": "expo",
+      "archLabel": "Ko‘rgazma & Forum Markazi",
+      "powerKw": "200 kW • 1 800 m² Ekspo",
+      "formats": [
+        "Ko‘rgazma & Ekspo",
+        "Konferensiya & Forum"
+      ],
+      "capacity": 750,
+      "zones": {
+        "conference": 750,
+        "expoSqm": 1800,
+        "rooms": 220
+      },
+      "pricePerDay": 18500000,
+      "verified": true,
+      "featured": true,
+      "palette": [
+        "#15803D",
+        "#2D140E",
+        "#DCFCE7"
+      ],
+      "specs": {
+        "hallSize": "1 800 m² (45 tagacha ekspo-stend)",
+        "led": "8 × 4 m + B2B ro‘yxatga olish ekrani",
+        "translation": "B2B tarjimonlar kabinasi (2 til)",
+        "rooms": "110 ta hamkor mehmonxona xonasi",
+        "catering": "Fudkort va VIP muzokara zonasi",
+        "connectivity": "Optik internet + 200 kW generator"
+      },
+      "bookedDays": [],
+      "pendingDays": [],
+      "addons": [
+        {
+          "id": "a-far-catering",
+          "category": "Keytering",
+          "name": "2× Kofe-breyk + B2B tushlik",
+          "provider": "Vodiy Keytering Servis",
+          "price": 4500000,
+          "backupProvider": "Marg‘ilon Milliy Taomlar Keytering (Zaxira)",
+          "backupPrice": 4900000,
+          "vendorType": "catering"
+        },
+        {
+          "id": "a-far-travel",
+          "category": "Transport",
+          "name": "3 ta biznes mikroavtobus (aeroport/zal)",
+          "provider": "Fergana Trans Fleet",
+          "price": 3400000,
+          "backupProvider": "Farg‘ona Express Logistics (Zaxira)",
+          "backupPrice": 3800000,
+          "vendorType": "transport"
+        },
+        {
+          "id": "a-far-expo-backup",
+          "category": "Ko‘rgazma stendlari",
+          "name": "25 ta standart modulli stend + elektr/yoritish",
+          "provider": "Farg‘ona ProAV Reserve (Zaxira)",
+          "price": 12400000,
+          "vendorType": "expo_av",
+          "isBackup": true
+        }
+      ],
+      "maxKw": 200,
+      "partnerHotels": [
+        {
+          "id": "ph-far-0",
+          "name": "Farg‘ona Business Hotel (Asosiy)",
+          "distanceKm": 0,
+          "totalRooms": 220,
+          "pricePerRoomNight": 450000
+        },
+        {
+          "id": "ph-far-1",
+          "name": "Asia Fergana Partner Hotel",
+          "distanceKm": 1.4,
+          "totalRooms": 220,
+          "pricePerRoomNight": 400000
+        }
+      ]
+    }
+  ],
+  "initialBookings": [
+    {
+      "id": "KRV-2026-841",
+      "venueId": "v-sam-1",
+      "venueName": "Silk Road Samarkand Kongress Markazi",
+      "city": "Samarqand",
+      "day": 12,
+      "durationDays": 1,
+      "setupDays": 0,
+      "dateLabel": "12-dekabr, 2026 (1 kun)",
+      "organizer": "UzFintech Summit 2026 (180 delegat)",
+      "inn": "308491205",
+      "addonsCount": 4,
+      "subtotal": 76500000,
+      "vatAmount": 9180000,
+      "totalPrice": 85680000,
+      "platformCommission": 0,
+      "status": "partial",
+      "createdAt": "15:24",
+      "dispatches": [
+        {
+          "id": "DSP-841-1",
+          "vendorType": "venue",
+          "vendorName": "Silk Road Samarkand Kongress Markazi",
+          "summary": "12-dekabr · Asosiy kongress zali (180 delegat, LED + akustika)",
+          "amount": 24000000,
+          "status": "approved",
+          "isBackup": false,
+          "backupProvider": null
+        },
+        {
+          "id": "DSP-841-2",
+          "vendorType": "hotel",
+          "vendorName": "Samarkand Regency Amir Temur (Asosiy)",
+          "summary": "12-dekabr (1 tun) · 50 ta biznes xona (nonushta bilan)",
+          "amount": 32000000,
+          "status": "pending",
+          "isBackup": false,
+          "backupProvider": null
+        },
+        {
+          "id": "DSP-841-3",
+          "vendorType": "catering",
+          "vendorName": "Samarkand Hospitality Catering",
+          "summary": "12-dekabr · 2× Kofe-breyk + milliy biznes tushlik",
+          "amount": 6200000,
+          "status": "pending",
+          "isBackup": false,
+          "backupProvider": null
+        },
+        {
+          "id": "DSP-841-4",
+          "vendorType": "transport",
+          "vendorName": "Registon Shuttle Trans",
+          "summary": "12-dekabr · 4 ta Mercedes Sprinter (vokzal/aeroport/zal)",
+          "amount": 4800000,
+          "status": "pending",
+          "isBackup": false,
+          "backupProvider": null
+        }
+      ]
+    },
+    {
+      "id": "KRV-2026-830",
+      "venueId": "v-tsh-1",
+      "venueName": "CAEx Uzbekistan (Central Asian Expo)",
+      "city": "Toshkent shahri",
+      "day": 13,
+      "durationDays": 1,
+      "setupDays": 0,
+      "dateLabel": "13-dekabr, 2026 (1 kun)",
+      "organizer": "Central Asia MedTech Expo (650 delegat)",
+      "inn": "309712844",
+      "addonsCount": 4,
+      "subtotal": 69300000,
+      "vatAmount": 8316000,
+      "totalPrice": 77616000,
+      "platformCommission": 0,
+      "status": "approved",
+      "createdAt": "Kecha",
+      "dispatches": [
+        {
+          "id": "DSP-830-1",
+          "vendorType": "venue",
+          "vendorName": "CAEx Uzbekistan (Central Asian Expo)",
+          "summary": "13-dekabr · Asosiy pavilon + 25 ta stend (650 delegat)",
+          "amount": 38000000,
+          "status": "approved",
+          "isBackup": false,
+          "backupProvider": null
+        },
+        {
+          "id": "DSP-830-2",
+          "vendorType": "expo_av",
+          "vendorName": "Tashkent Expo Systems",
+          "summary": "13-dekabr · 4 tilli sinxron tarjima + 30 ta modulli stend",
+          "amount": 16500000,
+          "status": "approved",
+          "isBackup": false,
+          "backupProvider": null
+        },
+        {
+          "id": "DSP-830-3",
+          "vendorType": "catering",
+          "vendorName": "Tashkent Catering Group",
+          "summary": "13-dekabr · 2× Kofe-breyk + biznes tushlik",
+          "amount": 8800000,
+          "status": "approved",
+          "isBackup": false,
+          "backupProvider": null
+        },
+        {
+          "id": "DSP-830-4",
+          "vendorType": "transport",
+          "vendorName": "UzTrans Shuttle Fleet",
+          "summary": "13-dekabr · 6 ta VIP shuttle avtobus (aeroport/zal)",
+          "amount": 6000000,
+          "status": "approved",
+          "isBackup": false,
+          "backupProvider": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KARVON — Biznes Tadbir &amp; Sayohat Platformasi</title>
+  <link rel="icon" type="image/png" href="assets/karvon-favicon-32.png">
+  <link rel="stylesheet" href="styles.css?v=13">
+</head>
+<body>
+  <!-- Sticky Frosted Glass Topbar (Single row down to 980px, zero duplicate nav) -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button type="button" class="brand-lockup" onclick="setRole('organizer')">
+        <img src="assets/karvon-mark.svg" alt="Karvon belgisi">
+        <div class="brand-wordmark">
+          <span class="brand-name">KARVON</span>
+          <span class="brand-sub">BIZNES TADBIR &amp; SAYOHAT PLATFORMASI</span>
+        </div>
+      </button>
+
+      <nav class="nav-track" aria-label="Asosiy bo'limlar">
+        <button type="button" class="nav-tab active" data-screen="catalog" onclick="switchScreen('catalog')">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          Kongress zallar
+        </button>
+        <button type="button" class="nav-tab" data-screen="ai-route" onclick="switchScreen('ai-route')">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+          Brief &amp; Marshrut
+        </button>
+        <button type="button" class="nav-tab" data-screen="bundle" onclick="switchScreen('bundle')">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+          All-in-One paket
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <div class="role-switch" role="group" aria-label="Ish maydoni">
+          <button type="button" class="role-btn active" id="role-organizer" onclick="setRole('organizer')">Tashkilotchi</button>
+          <button type="button" class="role-btn" id="role-owner" onclick="setRole('owner')">
+            Maydon egasi
+            <span class="tab-count tnum" id="pending-badge">2</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- SCREEN 1: CATALOG + INTERACTIVE MAP -->
+    <section class="screen active" id="screen-catalog">
+      <div class="section-header">
+        <h1 class="section-title">O‘zbekistonning 14 hududidagi konferensiya, ko‘rgazma va retret maydonlari</h1>
+        <div class="inline-meta-bar" aria-label="Katalog statistikasi">
+          <span class="inline-meta-item"><strong class="tnum">14</strong> hudud</span>
+          <span class="meta-divider" aria-hidden="true"></span>
+          <span class="inline-meta-item"><strong class="tnum" id="venue-count">15 ta</strong> maydon</span>
+          <span class="meta-divider" aria-hidden="true"></span>
+          <span class="inline-meta-item emerald"><strong class="tnum" id="total-room-blocks">3 593 xona</strong> fondi</span>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="field-group">
+          <label class="field-label" for="search-input">Qidiruv</label>
+          <div class="input-icon-wrap">
+            <span class="input-leading-icon" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </span>
+            <input class="input" id="search-input" type="text" placeholder="Zal yoki shahar nomi..." oninput="renderCatalog()">
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="filter-region">Hudud</label>
+          <select class="select" id="filter-region" onchange="renderCatalog()">
+            <option value="all">Barcha 14 hudud</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="filter-day">Sana</label>
+          <select class="select tnum" id="filter-day" onchange="renderCatalog()">
+            <option value="all">Istalgan sana</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="filter-format">Format</label>
+          <select class="select" id="filter-format" onchange="renderCatalog()">
+            <option value="all">Barcha formatlar</option>
+            <option value="Konferensiya & Forum">Konferensiya &amp; Forum</option>
+            <option value="Ko‘rgazma & Ekspo">Ko‘rgazma &amp; Ekspo</option>
+            <option value="Korporativ Sayohat & Retret">Korporativ Retret</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="filter-cap">Sig‘im</label>
+          <select class="select" id="filter-cap" onchange="renderCatalog()">
+            <option value="0">Istalgan</option>
+            <option value="300">300+ delegat</option>
+            <option value="450">450+ delegat</option>
+            <option value="700">700+ delegat</option>
+          </select>
+        </div>
+        <div class="filter-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="filter-reset-btn" style="display:none;" onclick="resetCatalogFilters()" title="Filtrlarni tozalash">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            Tozalash
+          </button>
+          <button type="button" class="btn btn-primary" onclick="switchScreen('ai-route')">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+            Marshrut tuzish
+          </button>
+        </div>
+      </div>
+
+      <div class="catalog-split">
+        <div>
+          <div class="venue-grid" id="venue-grid"></div>
+        </div>
+
+        <aside class="map-panel">
+          <div class="map-header">
+            <div class="map-header-title-group">
+              <h3>O‘zbekiston MICE xaritasi</h3>
+              <span class="map-subtitle" id="map-filter-badge">Dekabr 2026 · 15 ta maydon</span>
+            </div>
+            <div class="map-zoom-switch" role="group" aria-label="Xarita ko‘rinishi">
+              <button type="button" class="map-zoom-btn active" id="zoom-all" onclick="setMapZoom('all')">O‘zbekiston</button>
+              <button type="button" class="map-zoom-btn" id="zoom-valley" onclick="setMapZoom('valley')">Toshkent &amp; Vodiy</button>
+            </div>
+          </div>
+
+          <div class="map-canvas">
+            <svg class="map-svg" id="catalog-map-svg" viewBox="0 0 760 440" aria-label="O'zbekiston MICE maydonlari xaritasi"></svg>
+          </div>
+
+          <div class="map-hint">
+            <span>Nuqtani bosing — maydonni ko‘rish · Yana bosing — kalendar</span>
+          </div>
+
+          <div class="map-selected-card" id="map-preview-card">
+            <div style="min-width:0;">
+              <div style="font-size:11px;font-weight:600;color:var(--accent-brand);text-transform:uppercase;letter-spacing:0.55px;" id="map-preview-city">Samarqand</div>
+              <div style="font-weight:600;font-size:14.5px;margin-top:2px;" id="map-preview-name">Silk Road Samarkand Kongress Markazi</div>
+              <div style="font-size:12px;color:var(--ink-secondary);margin-top:2px;" class="tnum" id="map-preview-meta">950 delegat · 240 xona bloki · 24 000 000 so‘m / kun</div>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="map-preview-btn" onclick="openVenueDetail(state.highlightedVenueId)">
+              Kalendar
+              <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: VENUE DETAIL & LIVE CALENDAR -->
+    <section class="screen" id="screen-detail">
+      <div style="margin-bottom: 14px;">
+        <button type="button" class="btn btn-secondary btn-sm" onclick="switchScreen('catalog')">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          Katalogga qaytish
+        </button>
+      </div>
+      <div class="detail-grid" id="detail-content"></div>
+    </section>
+
+    <!-- SCREEN 3: AI BRIEF PARSER & CORPORATE ROUTE BUILDER -->
+    <section class="screen" id="screen-ai-route">
+      <div class="section-header">
+        <h1 class="section-title">Tezkor Brief tahlili va korporativ marshrut</h1>
+        <div class="inline-meta-bar">
+          <span class="inline-meta-item">Toshkentdan start</span>
+          <span class="meta-divider" aria-hidden="true"></span>
+          <span class="inline-meta-item emerald"><strong id="ai-route-status">Kalendar bilan tekshirilgan</strong></span>
+        </div>
+      </div>
+
+      <!-- Structured Brief Parser Card (Natural Text -> Real DB Quote/Route) -->
+      <div class="brief-panel">
+        <label class="field-label" for="ai-brief-input" style="display:block;margin-bottom:6px;">
+          Tadbir so‘rovi (erkin matn — o‘zbek, rus yoki ingliz tilida)
+        </label>
+        <div class="brief-top-row">
+          <textarea class="textarea" id="ai-brief-input" rows="2" placeholder="Masalan: 16-dekabrdan Farg‘onada 300 kishilik ekspo va forum, 2 kun, 180 ta xona, 20 ta stend, transfer va kofe-breyk kerak">16-dekabrdan Farg‘onada 300 kishilik ekspo va forum, 2 kun, 180 ta xona, 20 ta stend, transfer va kofe-breyk kerak</textarea>
+          <button type="button" class="btn btn-primary" onclick="runBriefParser()">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+            Tahlil qilish
+          </button>
+        </div>
+        <div class="brief-samples">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <span style="font-size:11.5px;font-weight:600;color:var(--ink-muted);text-transform:uppercase;letter-spacing:0.4px;">Namuna so‘rovlar:</span>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="applyBriefSample('tashkent_caex')">CAEx Toshkent · 500 delegat</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="applyBriefSample('fergana_expo')">Farg‘ona Ekspo · 180 xona</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="applyBriefSample('silkroad')">Toshkent → Ipak Yo‘li</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="applyBriefSample('retreat')">Amirsoy &amp; Zomin Retret</button>
+          </div>
+          <span class="badge badge-emerald" id="brief-source-badge">Narxlar 100% bazadan hisoblanadi</span>
+        </div>
+        <div class="parsed-strip" id="parsed-brief-strip" style="display:none;"></div>
+      </div>
+
+      <div class="ai-grid">
+        <div class="card">
+          <h3 style="font-size:15.5px;margin-bottom:14px;">Korporativ tur parametrlari</h3>
+
+          <div class="field-group" style="margin-bottom:12px;">
+            <label class="field-label" for="ai-event-type">Tadbir formati</label>
+            <select class="select" id="ai-event-type" onchange="generateAIRoute()">
+              <option value="Konferensiya & Forum">Konferensiya &amp; Biznes-forum</option>
+              <option value="Ko‘rgazma & Ekspo">Ko‘rgazma &amp; B2B Ekspo</option>
+              <option value="Korporativ Sayohat & Retret">Korporativ Sayohat &amp; Retret</option>
+            </select>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
+            <div class="field-group">
+              <label class="field-label" for="ai-min-cap">Minimal zal sig‘imi</label>
+              <select class="select" id="ai-min-cap" onchange="generateAIRoute()">
+                <option value="280">280+ delegat</option>
+                <option value="400" selected>400+ delegat</option>
+                <option value="700">700+ delegat</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="ai-duration-days">Davomiylik</label>
+              <select class="select tnum" id="ai-duration-days" onchange="generateAIRoute()">
+                <option value="1">1 kun</option>
+                <option value="2" selected>2 kun</option>
+                <option value="3">3 kun</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
+            <div class="field-group">
+              <label class="field-label" for="ai-delegates">Delegatlar soni</label>
+              <input class="input tnum" id="ai-delegates" type="number" min="20" max="2500" value="300" onchange="generateAIRoute()">
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="ai-rooms-needed">Kerakli xonalar</label>
+              <input class="input tnum" id="ai-rooms-needed" type="number" min="0" max="500" value="180" onchange="generateAIRoute()">
+            </div>
+          </div>
+
+          <div class="field-group" style="margin-bottom:14px;">
+            <label class="field-label" for="ai-start-day">Boshlanish sanasi</label>
+            <select class="select tnum" id="ai-start-day" onchange="generateAIRoute()"></select>
+          </div>
+
+          <div class="field-group" style="margin-bottom:16px;">
+            <label class="field-label">Qamrab olinadigan hududlar (14 hududdan 1 yoki bir nechta)</label>
+            <div class="region-chips" id="ai-region-chips"></div>
+          </div>
+
+          <button type="button" class="btn btn-primary" style="width:100%;" onclick="generateAIRoute()">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+            Smeta &amp; Marshrutni qayta hisoblash
+          </button>
+        </div>
+
+        <div>
+          <div class="impact-banner" id="ai-impact-banner"></div>
+          <div class="card">
+            <div class="map-header">
+              <div class="map-header-title-group">
+                <h3>Optimal logistika, xona bloki va turizm ta’siri</h3>
+                <span class="map-subtitle">Toshkentdan start · Bo‘sh kunlar va Split Room Block avtomatik tekshiriladi</span>
+              </div>
+            </div>
+            <div class="map-canvas">
+              <svg class="map-svg" id="ai-map-svg" viewBox="0 0 760 440" aria-label="Korporativ marshrut xaritasi"></svg>
+            </div>
+            <div class="route-stops" id="ai-route-stops"></div>
+            <div style="margin-top:16px;display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-emerald" id="ai-to-bundle-btn" onclick="sendRouteToBundle()">
+                All-in-One paket &amp; shartnomaga o‘tish
+                <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: ALL-IN-ONE BUNDLE & DIDOX/E-IMZO CONTRACT -->
+    <section class="screen" id="screen-bundle">
+      <div class="section-header">
+        <h1 class="section-title">All-in-One konferensiya, xona bloki va shartnoma</h1>
+        <div class="inline-meta-bar">
+          <span class="inline-meta-item">Didox EHF <strong>12% QQS</strong></span>
+          <span class="meta-divider" aria-hidden="true"></span>
+          <span class="inline-meta-item emerald"><strong>E-IMZO</strong> elektron imzo oqimi</span>
+        </div>
+      </div>
+
+      <div class="bundle-grid" id="bundle-content"></div>
+    </section>
+
+    <!-- SCREEN 5: OWNER MINI-CABINET & LIVE MULTI-VENDOR TELEGRAM DISPATCH -->
+    <section class="screen" id="screen-owner">
+      <div class="section-header">
+        <h1 class="section-title">Maydon egasi kabineti va Multi-Vendor Telegram Dispatch</h1>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-ghost btn-sm" onclick="resetDemoState()">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            Demo holatni tiklash
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="createDemoIncomingBooking()">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Yangi test so‘rov yuborish
+          </button>
+        </div>
+      </div>
+
+      <div class="owner-grid">
+        <div>
+          <div class="kpi-row" id="owner-kpis"></div>
+          <div class="card">
+            <div class="map-header">
+              <div class="map-header-title-group">
+                <h3>Kiruvchi korporativ bronlar va ijrochilar holati</h3>
+                <span class="map-subtitle">Har bir hamkor (Zal / Mehmonxona / Transfer) faqat o‘z qismini ko‘radi · Rad etilsa zaxiraga o‘tadi</span>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ID / Sana</th>
+                    <th>Maydon, Buyurtmachi va Hamkorlar</th>
+                    <th>Summa (QQS bilan)</th>
+                    <th>Holat</th>
+                  </tr>
+                </thead>
+                <tbody id="owner-bookings-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <aside class="tg-phone" aria-label="Telegram multi-vendor bot simulyatori">
+          <div class="tg-header">
+            <div class="tg-bot-meta">
+              <div class="tg-avatar">
+                <img src="assets/karvon-icon-circle.svg" alt="Karvon Bot">
+              </div>
+              <div>
+                <div style="font-weight:600;font-size:13.5px;">Karvon Hamkor Bot</div>
+                <div style="font-size:11px;opacity:0.78;">@karvon_hamkor_bot · Multi-Vendor</div>
+              </div>
+            </div>
+            <span class="badge badge-emerald" style="font-size:10.5px;">
+              <span class="status-dot"></span>Ulangan
+            </span>
+          </div>
+          <div class="tg-channel-bar" role="tablist" aria-label="Hamkor kanali filtri">
+            <button type="button" class="tg-channel-btn active" data-channel="all" onclick="setTgChannel('all')">Barchasi</button>
+            <button type="button" class="tg-channel-btn" data-channel="venue" onclick="setTgChannel('venue')">Zal</button>
+            <button type="button" class="tg-channel-btn" data-channel="hotel" onclick="setTgChannel('hotel')">Xona</button>
+            <button type="button" class="tg-channel-btn" data-channel="services" onclick="setTgChannel('services')">Xizmat</button>
+          </div>
+          <div class="tg-chat" id="tg-chat-feed"></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Official E-IMZO / Didox Contract Modal -->
+  <div class="modal-backdrop" id="contract-modal" role="dialog" aria-modal="true" aria-labelledby="modal-contract-title" onclick="closeContractModal(event)">
+    <div class="contract-sheet" onclick="event.stopPropagation()">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:14px;border-bottom:1px solid var(--hairline);padding-bottom:16px;margin-bottom:16px;">
+        <div>
+          <div style="font-size:11px;font-weight:600;color:var(--accent-brand);text-transform:uppercase;letter-spacing:0.8px;">Didox / E-IMZO Elektron Hujjat</div>
+          <h2 style="font-family:var(--font-display);font-size:19px;margin-top:4px;" id="modal-contract-title">B2B Xizmat Ko‘rsatish Shartnomasi</h2>
+          <div style="font-size:12.5px;color:var(--ink-secondary);margin-top:3px;" id="modal-contract-meta"></div>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm no-print" onclick="closeContractModal()">
+          <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          Yopish
+        </button>
+      </div>
+
+      <div id="modal-contract-body"></div>
+
+      <div class="no-print" style="margin-top:20px;padding-top:16px;border-top:1px solid var(--hairline);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <div class="contract-seal">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+          E-IMZO imzosiga tayyor (STIR tasdiqlangan)
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-secondary" onclick="window.print()">
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            PDF Chop etish
+          </button>
+          <button type="button" class="btn btn-primary" onclick="closeContractModal(); setRole('owner');">
+            Telegram Botda Tasdiqlash
+            <svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast-box" role="status" aria-live="polite"></div>
+
+  <script src="data.js?v=13"></script>
+  <script src="app.js?v=13"></script>
+</body>
+</html>
