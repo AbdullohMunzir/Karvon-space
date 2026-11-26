@@ -96,17 +96,6 @@ def test_no_free_window_is_reported_honestly_not_faked(client):
 
 
 def test_preferred_venue_and_capacity_warning(client):
-    with SessionLocal() as db:
-        db.add(m.Venue(
-            id="v-tsh-2", name="Hilton Test zal", city="Toshkent", region_key="toshkent_city",
-            address="Test", arch_type="hotel", arch_label="Hotel Ballroom", capacity=900,
-            expo_sqm=2200, max_kw=450, base_rooms=0, price_per_day=32_000_000,
-            formats_json='["Konferensiya & Forum"]', specs_json="[]", palette_json="[]", featured=0,
-        ))
-        db.flush()
-        for day in range(1, 32):
-            db.add(m.VenueCalendar(venue_id="v-tsh-2", event_date=f"2026-12-{day:02d}", status="free"))
-        db.commit()
     assert route(client, regions=["toshkent_city"], min_cap=0).json()["stops"][0]["venue_id"] == "v-tsh-1"
     assert route(client, regions=["toshkent_city"], min_cap=0, preferred_venue_id="v-tsh-2").json()["stops"][0]["venue_id"] == "v-tsh-2"
     w = route(client, regions=["toshkent_city"], min_cap=5000).json()["stops"][0]["warnings"]

@@ -62,7 +62,7 @@ def list_entities(db: Session, kind: str) -> list[tuple[str, str]]:
         stmt = stmt.where(m.Addon.is_backup == 0)
         return [(a.id, f"{a.provider_name} · {a.category}") for a in db.scalars(stmt)]
     if kind == "service":
-        stmt = stmt.where(m.ServicePartner.is_active == 1, ~m.ServicePartner.id.endswith("-backup"))
+        stmt = stmt.where(m.ServicePartner.is_active == 1, ~m.ServicePartner.id.contains("-backup"))
     return [(r.id, r.name) for r in db.scalars(stmt)]
 
 
@@ -133,17 +133,22 @@ def link_demo_booking(db: Session, chat_id: int, booking_id: str | None = None) 
 def list_demo_partners(db: Session) -> list[dict]:
     """Demo konsol uchun barcha faol (asosiy va zaxira) hamkorlar ro'yxati (telegram_chat_id sir tutiladi)."""
     items: list[dict] = []
-    for v in db.scalars(select(m.Venue).order_by(m.Venue.id)):
-        items.append(dict(id=v.id, kind="venue", name=v.name, role_label="Zal menejeri", region_key=v.region_key, linked=v.telegram_chat_id is not None, is_backup=False))
-    hotels_by_venue: dict[str, int] = {}
-    for h in db.scalars(select(m.PartnerHotel).order_by(m.PartnerHotel.near_venue_id, m.PartnerHotel.distance_km, m.PartnerHotel.id)):
-        rank = hotels_by_venue.get(h.near_venue_id, 0)
-        hotels_by_venue[h.near_venue_id] = rank + 1
+    venues_by_region: dict[str, int] = {}
+    venue_region_map: dict[str, str] = {}
+    for v in db.scalars(select(m.Venue).order_by(m.Venue.region_key, m.Venue.featured.desc(), m.Venue.id)):
+        venue_region_map[v.id] = v.region_key
+        rank = venues_by_region.get(v.region_key, 0)
+        venues_by_region[v.region_key] = rank + 1
+        items.append(dict(id=v.id, kind="venue", name=v.name, role_label="Zal menejeri", region_key=v.region_key, linked=v.telegram_chat_id is not None, is_backup=rank > 0))
+    hotels_by_region: dict[str, int] = {}
+    for h in db.scalars(select(m.PartnerHotel).order_by(m.PartnerHotel.region_key, m.PartnerHotel.distance_km, m.PartnerHotel.id)):
+        rank = hotels_by_region.get(h.region_key, 0)
+        hotels_by_region[h.region_key] = rank + 1
         items.append(dict(id=h.id, kind="hotel", name=h.name, role_label="Mehmonxona", region_key=h.region_key, linked=h.telegram_chat_id is not None, is_backup=rank > 0))
     for a in db.scalars(select(m.Addon).order_by(m.Addon.venue_id, m.Addon.is_backup, m.Addon.id)):
         role_lbl = "Keytering" if a.vendor_type == "catering" else "Transport" if a.vendor_type == "transport" else a.category
-        items.append(dict(id=a.id, kind=a.vendor_type, name=a.provider_name, role_label=role_lbl, region_key=a.venue_id, linked=a.telegram_chat_id is not None, is_backup=bool(a.is_backup)))
+        items.append(dict(id=a.id, kind=a.vendor_type, name=a.provider_name, role_label=role_lbl, region_key=venue_region_map.get(a.venue_id, a.venue_id), linked=a.telegram_chat_id is not None, is_backup=bool(a.is_backup)))
     for s in db.scalars(select(m.ServicePartner).where(m.ServicePartner.is_active == 1).order_by(m.ServicePartner.vendor_type, m.ServicePartner.id)):
         role_lbl = "Volontyorlar" if s.vendor_type == "volunteers" else "Poligrafiya"
-        items.append(dict(id=s.id, kind=s.vendor_type, name=s.name, role_label=role_lbl, region_key="respublika", linked=s.telegram_chat_id is not None, is_backup=s.id.endswith("-backup")))
+        items.append(dict(id=s.id, kind=s.vendor_type, name=s.name, role_label=role_lbl, region_key="respublika", linked=s.telegram_chat_id is not None, is_backup="-backup" in s.id))
     return items

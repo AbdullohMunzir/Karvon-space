@@ -66,7 +66,7 @@ def _resolve_service_partner(db: Session, vendor_type: str) -> tuple[str, int | 
         .where(
             m.ServicePartner.vendor_type == vendor_type,
             m.ServicePartner.is_active == 1,
-            ~m.ServicePartner.id.endswith("-backup"),
+            ~m.ServicePartner.id.contains("-backup"),
         )
         .order_by(m.ServicePartner.id)
     ).first()
@@ -192,9 +192,14 @@ def _plan_single_stop(db: Session, req, strict: bool) -> dict:
 
     ids = list(dict.fromkeys(req.addon_ids))
     found = {a.id: a for a in db.scalars(select(m.Addon).where(m.Addon.id.in_(ids)))} if ids else {}
+    region_vids = set(db.scalars(select(m.Venue.id).where(m.Venue.region_key == venue.region_key)))
+    has_own_addons = bool(
+        db.scalar(select(m.Addon.id).where(m.Addon.venue_id == venue.id, m.Addon.is_backup == 0).limit(1))
+    )
+    allowed_addon_vids = {venue.id} if has_own_addons else region_vids
     for i in ids:
         a = found.get(i)
-        if a is None or a.venue_id != venue.id or a.is_backup:
+        if a is None or a.venue_id not in allowed_addon_vids or a.is_backup:
             raise AppError(422, "VALIDATION_ERROR", "Tanlangan xizmat topilmadi yoki bu maydonga tegishli emas.")
 
     rooms = getattr(req, "room_block_override", None) or getattr(req, "required_rooms", 0) or 0
@@ -287,6 +292,8 @@ def _plan_single_stop(db: Session, req, strict: bool) -> dict:
         (venue.id, "venue", venue_label, f"{date_label} ({dur} kun{venue_time_tag}){host_tag} · zal ijarasi", hall_cost, venue.telegram_chat_id, None, None, 0)
     )
     hotels = {h.id: h for h in db.scalars(select(m.PartnerHotel).where(m.PartnerHotel.near_venue_id == venue.id))}
+    if not hotels:
+        hotels = {h.id: h for h in db.scalars(select(m.PartnerHotel).where(m.PartnerHotel.region_key == venue.region_key))}
     for al in (rb["allocations"] if rb else []):
         h_obj = hotels[al["hotel_id"]]
         lines.append(

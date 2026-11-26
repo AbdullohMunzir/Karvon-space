@@ -149,7 +149,7 @@ def test_demo_reset_disabled_is_403_and_destroys_nothing(live, monkeypatch):
 def test_demo_bot_state_and_decide_syncs_and_guards(live, monkeypatch):
     monkeypatch.setattr(settings, "bot_open_linking", True)
     st = live.get("/api/demo/bot-state").json()
-    assert st["open_linking"] is True and len(st["partners"]) == 28
+    assert st["open_linking"] is True and len(st["partners"]) == 136
     assert any(p["is_backup"] for p in st["partners"]) and any(not p["is_backup"] for p in st["partners"])
     assert "telegram_chat_id" not in str(st)
 

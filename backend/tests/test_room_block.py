@@ -43,9 +43,9 @@ def test_caex_300_rooms_covered_by_single_hotel(client):
 
 
 def test_shortage_returns_warning(client):
-    r = post(client, required_rooms=500).json()
-    assert (r["covered_rooms"], r["shortage"]) == (440, 60)
-    assert "60" in r["warning"]
+    r = post(client, required_rooms=1500).json()
+    assert (r["covered_rooms"], r["shortage"]) == (1360, 140)
+    assert "140" in r["warning"]
 
 
 def test_inventory_for_dates_changes_allocation(client):
@@ -73,10 +73,10 @@ def test_fully_held_hotel_is_skipped(client):
 
 def test_primary_hotel_matches_venue_base_rooms_for_all_venues(client):
     with SessionLocal() as db:
-        for v in db.scalars(select(m.Venue)):
+        for v in db.scalars(select(m.Venue).where(m.Venue.featured == 1)):
             first = db.scalars(select(m.PartnerHotel).where(m.PartnerHotel.near_venue_id == v.id)
                                .order_by(m.PartnerHotel.distance_km, m.PartnerHotel.id)).first()
-            assert first.total_rooms == v.base_rooms, v.id
+            assert first is not None and first.total_rooms == v.base_rooms, v.id
 
 
 def test_amounts_are_integers_and_server_computed(client):

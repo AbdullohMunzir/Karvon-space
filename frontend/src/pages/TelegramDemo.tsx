@@ -20,6 +20,8 @@ export default function TelegramDemoPage() {
   const [overrideBookings, setOverrideBookings] = useState<Booking[] | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [notice, setNotice] = useState<{ tone: "ok" | "bad"; text: string } | null>(null);
+  const [partnerRegionFilter, setPartnerRegionFilter] = useState<string>("all");
+  const [partnerKindFilter, setPartnerKindFilter] = useState<string>("all");
 
   const reloadAll = () => {
     setOverrideBookings(null);
@@ -374,9 +376,9 @@ export default function TelegramDemoPage() {
                           <p className="font-semibold">
                             {d.vendor_type === "venue"
                               ? tr(
-                                  "Zal rad etdi — tanlangan sana bandligi sababli bron bekor qilindi va sanalar bo‘shatildi.",
-                                  "Зал отклонил — бронь отменена, выбранные даты и номера освобождены.",
-                                  "Venue declined — booking cancelled and dates/rooms released.",
+                                  "Rad etildi. Boshqa bo‘sh zaxira zal qolmagani uchun bron bekor qilindi va sanalar bo‘shatildi.",
+                                  "Отклонено. Свободных резервных залов не осталось, бронь отменена.",
+                                  "Declined. No free backup venues remaining — booking cancelled.",
                                 )
                               : tr(
                                   "Rad etildi. Boshqa zaxira hamkor qolmagani uchun bron bekor qilindi va sanalar bo‘shatildi.",
@@ -433,29 +435,84 @@ export default function TelegramDemoPage() {
       )}
 
       {/* Barcha hamkorlar (asosiy va zaxira) ro'yxati */}
-      {botState && botState.partners.length > 0 && (
+      {botState && botState.partners.length > 0 && (() => {
+        const filteredPartners = botState.partners.filter((p) => {
+          if (partnerRegionFilter !== "all" && p.region_key !== partnerRegionFilter) return false;
+          if (partnerKindFilter !== "all" && p.kind !== partnerKindFilter) return false;
+          return true;
+        });
+        const regionTabs = [
+          { key: "all", label: tr("Barchasi", "Все", "All") },
+          { key: "toshkent_city", label: tr("Toshkent", "Ташкент", "Tashkent") },
+          { key: "samarqand", label: tr("Samarqand", "Самарканд", "Samarkand") },
+          { key: "fargona", label: tr("Farg‘ona", "Фергана", "Fergana") },
+          { key: "respublika", label: tr("Respublika", "Республика", "Nationwide") },
+        ];
+        const kindTabs = [
+          { key: "all", label: tr("Barcha rollar", "Все роли", "All roles") },
+          { key: "venue", label: tr("Zal", "Зал", "Venue") },
+          { key: "hotel", label: tr("Mehmonxona", "Отель", "Hotel") },
+          { key: "catering", label: tr("Keytering", "Кейтеринг", "Catering") },
+          { key: "transport", label: tr("Transport", "Транспорт", "Transport") },
+          { key: "expo_av", label: tr("Ekspo / AV", "Экспо / AV", "Expo / AV") },
+          { key: "volunteers", label: tr("Volontyorlar", "Волонтёры", "Volunteers") },
+          { key: "polygraphy", label: tr("Poligrafiya", "Полиграфия", "Polygraphy") },
+        ];
+        return (
         <Card>
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="text-base font-bold">
                 {tr(
-                  `Platformadagi barcha hamkorlar (${botState.partners.length} ta · asosiy + zaxira)`,
-                  `Все партнёры платформы (${botState.partners.length} · основные + резерв)`,
-                  `All platform partners (${botState.partners.length} · primary + backup)`,
+                  `Platformadagi barcha hamkorlar (${filteredPartners.length}/${botState.partners.length} ta · asosiy + zaxira)`,
+                  `Все партнёры платформы (${filteredPartners.length}/${botState.partners.length} · основные + резерв)`,
+                  `All platform partners (${filteredPartners.length}/${botState.partners.length} · primary + backup)`,
                 )}
               </h2>
               <p className="mt-0.5 text-xs text-ink2">
                 {tr(
-                  "Har bir hududda asosiy va zaxira Mehmonxona, Keytering, Transport, Ekspo hamkorlari hamda Respublika bo‘yicha Volontyorlar va Poligrafiya zaxiralari.",
-                  "В каждом регионе основные и резервные Отели, Кейтеринг, Транспорт, Экспо, а также Волонтёры и Полиграфия по республике.",
-                  "Primary and backup Hotels, Catering, Transport & Expo per region + nationwide Volunteers & Polygraphy backups.",
+                  "Toshkent, Samarqand va Farg‘ona bo‘yicha har bir rol (Zal, Mehmonxona, Keytering, Transport, Ekspo/AV, Volontyorlar, Poligrafiya) uchun 8 tadan hamkor — biri rad etsa, avtomatik keyingi zaxiraga o‘tadi.",
+                  "По 8 партнёров для каждой роли в Ташкенте, Самарканде и Фергане — при отказе заказ автоматически переходит к следующему резерву.",
+                  "8 partners per role across Tashkent, Samarkand, and Fergana — any decline automatically cascades to the next available backup.",
                 )}
               </p>
             </div>
             <Badge tone="brand">{tr("Live Web + Bot", "Live Веб + Бот", "Live Web + Bot")}</Badge>
           </div>
+          <div className="mt-3 flex flex-wrap gap-1.5">
+            {regionTabs.map((t) => (
+              <button
+                key={t.key}
+                type="button"
+                onClick={() => setPartnerRegionFilter(t.key)}
+                className={`rounded-lg border px-2.5 py-1 text-xs font-semibold transition ${
+                  partnerRegionFilter === t.key
+                    ? "border-brand bg-peach text-brand"
+                    : "border-line bg-page text-ink2 hover:text-ink"
+                }`}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
+          <div className="mt-2 flex flex-wrap gap-1.5">
+            {kindTabs.map((t) => (
+              <button
+                key={t.key}
+                type="button"
+                onClick={() => setPartnerKindFilter(t.key)}
+                className={`rounded-lg border px-2.5 py-1 text-[11px] font-semibold transition ${
+                  partnerKindFilter === t.key
+                    ? "border-espresso bg-espresso text-white"
+                    : "border-line bg-page text-ink2 hover:text-ink"
+                }`}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
           <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {botState.partners.map((p) => (
+            {filteredPartners.map((p) => (
               <div key={p.id} className="flex items-center justify-between gap-2 rounded-xl border border-line bg-page px-3 py-2 text-xs">
                 <div className="min-w-0">
                   <div className="flex items-center gap-1.5">
@@ -475,7 +532,8 @@ export default function TelegramDemoPage() {
             ))}
           </div>
         </Card>
-      )}
+        );
+      })()}
     </div>
   );
 }

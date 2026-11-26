@@ -1,6 +1,6 @@
 from types import SimpleNamespace
 
-from sqlalchemy import select
+from sqlalchemy import delete, select
 
 from app import models as m
 from app.database import SessionLocal
@@ -25,8 +25,21 @@ def link_demo_partners():
 
 
 def add_split_hotels_and_backups(include_backups: bool = True, link_chats: bool = False):
-    """Ko'p mehmonxonali Split Room Block va zaxira hamkor testlari uchun qo'shimcha ma'lumotlar."""
+    """Ko'p mehmonxonali Split Room Block va 1-bosqich zaxira testlari uchun izolyatsiyalangan minimal muhit."""
     with SessionLocal() as db:
+        # Minimal 3-mehmonxona / 1-zal / 1-zaxira test stsenariysi uchun qo'shimcha Farg'ona zaxiralarini vaqtincha tozalash
+        extra_hids = [f"ph-far-{i}" for i in range(3, 12)]
+        db.execute(delete(m.HotelInventory).where(m.HotelInventory.hotel_id.in_(extra_hids)))
+        db.execute(delete(m.PartnerHotel).where(m.PartnerHotel.id.in_(extra_hids)))
+        extra_vids = [f"v-far-{i}" for i in range(2, 12)]
+        db.execute(delete(m.VenueCalendar).where(m.VenueCalendar.venue_id.in_(extra_vids)))
+        db.execute(delete(m.Venue).where(m.Venue.id.in_(extra_vids)))
+        db.execute(
+            delete(m.Addon).where(
+                m.Addon.venue_id == "v-far-1",
+                m.Addon.id.like("%-backup-%"),
+            )
+        )
         ph0 = db.get(m.PartnerHotel, "ph-far-0")
         if ph0 is not None:
             ph0.total_rooms = 110

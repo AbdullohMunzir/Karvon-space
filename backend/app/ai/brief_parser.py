@@ -83,7 +83,7 @@ def regex_parse(text: str, venue_ids: set[str]) -> tuple[dict, list[str]]:
     if re.search(r"caex", t):
         out["preferred_venue_id"] = "v-tsh-1"
     elif re.search(r"tashkent city|hilton", t):
-        out["preferred_venue_id"] = "v-tsh-2"
+        out["preferred_venue_id"] = "v-tsh-5"
     if out["preferred_venue_id"] not in venue_ids:
         out["preferred_venue_id"] = None
 

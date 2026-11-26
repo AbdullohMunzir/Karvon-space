@@ -90,7 +90,7 @@ def test_setup_day_conflicts_too(client):
 
 
 def test_rooms_shortage_is_409_and_rolls_back(client):
-    r = book(client, room_block_override=500)
+    r = book(client, room_block_override=1500)
     assert r.status_code == 409 and r.json()["error"]["code"] == "ROOMS_NOT_AVAILABLE"
     assert count(m.Booking) == 2 and cal()[16] == ("free", None)
 

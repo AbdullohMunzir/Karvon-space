@@ -294,6 +294,177 @@
           "price": 17000000,
           "vendorType": "expo_av",
           "isBackup": true
+        },
+        {
+          "id": "a-tsh1-catering-backup-2",
+          "category": "Keytering",
+          "name": "2× Kofe-breyk + biznes tushlik",
+          "provider": "Besh Qozon Event Catering (Zaxira)",
+          "price": 9100000,
+          "vendorType": "catering",
+          "isBackup": true
+        },
+        {
+          "id": "a-tsh1-catering-backup-3",
+          "category": "Keytering",
+          "name": "2× Kofe-breyk + biznes tushlik",
+          "provider": "Caravan Group Banquet Catering (Zaxira)",
+          "price": 9300000,
+          "vendorType": "catering",
+          "isBackup": true
+        },
+        {
+          "id": "a-tsh1-catering-backup-4",
+          "category": "Keytering",
+          "name": "2× Kofe-breyk + biznes tushlik",
+          "provider": "Afsona Corporate Kitchen (Zaxira)",
+          "price": 8900000,
+          "vendorType": "catering",
+          "isBackup": true
+        },
+        {
+          "id": "a-tsh1-catering-backup-5",
+          "category": "Keytering",
+          "name": "2× Kofe-breyk + biznes tushlik",
+          "provider": "Navro‘z Royal Catering (Zaxira)",
+          "price": 9400000,
+          "vendorType": "catering",
+          "isBackup": true
+        },
+        {
+          "id": "a-tsh1-catering-backup-6",
+          "category": "Keytering",
+          "name": "2× Kofe-breyk + biznes tushlik",
+          "provider": "Rayhon Business Catering (Zaxira)",
+          "price": 8700000,
+          "vendorType": "catering",
+          "isBackup": true
+        },
+        {
+          "id": "a-tsh1-catering-backup-7",
+          "category": "Keytering",
+          "name": "2× Kofe-breyk + biznes tushlik",
+          "provider": "Tashkent Gourmet Pro Catering (Zaxira)",
+          "price": 9500000,
+          "vendorType": "catering",
+          "isBackup": true
+        },
+        {
+          "id": "a-tsh1-travel-backup-2",
+          "category": "Transport",
+          "name": "VIP shuttle avtobus va delegate transfer",
+          "provider": "Tashkent Executive Transfer (Zaxira)",
+          "price": 6300000,
+          "vendorType": "transport",
+          "isBackup": true
+        },
+        {
+          "id": "a-tsh1-travel-backup-3",
+          "category": "Transport",
+          "name": "VIP shuttle avtobus va delegate transfer",
+          "provider": "Silk Road Coach & Shuttle (Zaxira)",
+          "price": 6200000,
+          "vendorType": "transport",
+          "isBackup": true
+        },
+        {
+          "id": "a-tsh1-travel-backup-4",
+          "category": "Transport",
+          "name": "VIP shuttle avtobus va delegate transfer",
+          "provider": "Poytaxt VIP Mobility (Zaxira)",
+          "price": 6500000,
+          "vendorType": "transport",
+          "isBackup": true
+        },
+        {
+          "id": "a-tsh1-travel-backup-5",
+          "category": "Transport",
+          "name": "VIP shuttle avtobus va delegate transfer",
+          "provider": "Orient Bus & Limo Service (Zaxira)",
+          "price": 6100000,
+          "vendorType": "transport",
+          "isBackup": true
+        },
+        {
+          "id": "a-tsh1-travel-backup-6",
+          "category": "Transport",
+          "name": "VIP shuttle avtobus va delegate transfer",
+          "provider": "Central Asia Delegate Fleet (Zaxira)",
+          "price": 6400000,
+          "vendorType": "transport",
+          "isBackup": true
+        },
+        {
+          "id": "a-tsh1-travel-backup-7",
+          "category": "Transport",
+          "name": "VIP shuttle avtobus va delegate transfer",
+          "provider": "Premier Chauffeur Tashkent (Zaxira)",
+          "price": 6600000,
+          "vendorType": "transport",
+          "isBackup": true
+        },
+        {
+          "id": "a-tsh1-expo-backup-2",
+          "category": "Ko‘rgazma stendlari",
+          "name": "Modulli ekspo stendlar + elektr/yoritish",
+          "provider": "MegaSound Pro AV Uzbekistan (Zaxira)",
+          "price": 17200000,
+          "vendorType": "expo_av",
+          "isBackup": true
+        },
+        {
+          "id": "a-tsh1-expo-backup-3",
+          "category": "Ko‘rgazma stendlari",
+          "name": "Modulli ekspo stendlar + elektr/yoritish",
+          "provider": "ExpoBuild Central Asia (Zaxira)",
+          "price": 17400000,
+          "vendorType": "expo_av",
+          "isBackup": true
+        },
+        {
+          "id": "a-tsh1-expo-backup-4",
+          "category": "Ko‘rgazma stendlari",
+          "name": "Modulli ekspo stendlar + elektr/yoritish",
+          "provider": "VisionLED & Broadcast Pro (Zaxira)",
+          "price": 16900000,
+          "vendorType": "expo_av",
+          "isBackup": true
+        },
+        {
+          "id": "a-tsh1-expo-backup-5",
+          "category": "Ko‘rgazma stendlari",
+          "name": "Modulli ekspo stendlar + elektr/yoritish",
+          "provider": "PrimeStage Technical Group (Zaxira)",
+          "price": 17500000,
+          "vendorType": "expo_av",
+          "isBackup": true
+        },
+        {
+          "id": "a-tsh1-expo-backup-6",
+          "category": "Ko‘rgazma stendlari",
+          "name": "Modulli ekspo stendlar + elektr/yoritish",
+          "provider": "Digital Forum AV Systems (Zaxira)",
+          "price": 17100000,
+          "vendorType": "expo_av",
+          "isBackup": true
+        },
+        {
+          "id": "a-tsh1-expo-backup-7",
+          "category": "Ko‘rgazma stendlari",
+          "name": "Modulli ekspo stendlar + elektr/yoritish",
+          "provider": "UzExpo Engineering Studio (Zaxira)",
+          "price": 17300000,
+          "vendorType": "expo_av",
+          "isBackup": true
+        },
+        {
+          "id": "a-tsh1-expo-backup-8",
+          "category": "Ko‘rgazma stendlari",
+          "name": "Modulli ekspo stendlar + elektr/yoritish",
+          "provider": "Tashkent Stage & LED Reserve (Zaxira)",
+          "price": 17600000,
+          "vendorType": "expo_av",
+          "isBackup": true
         }
       ],
       "maxKw": 800,
@@ -311,6 +482,48 @@
           "distanceKm": 1.9,
           "totalRooms": 300,
           "pricePerRoomNight": 650000
+        },
+        {
+          "id": "ph-tsh1-2",
+          "name": "Hilton Tashkent City",
+          "distanceKm": 2.4,
+          "totalRooms": 257,
+          "pricePerRoomNight": 680000
+        },
+        {
+          "id": "ph-tsh1-3",
+          "name": "Hyatt Regency Tashkent",
+          "distanceKm": 2.8,
+          "totalRooms": 247,
+          "pricePerRoomNight": 690000
+        },
+        {
+          "id": "ph-tsh1-4",
+          "name": "DoubleTree by Hilton Tashkent",
+          "distanceKm": 3.2,
+          "totalRooms": 163,
+          "pricePerRoomNight": 610000
+        },
+        {
+          "id": "ph-tsh1-5",
+          "name": "City Palace Hotel Tashkent",
+          "distanceKm": 3.6,
+          "totalRooms": 216,
+          "pricePerRoomNight": 570000
+        },
+        {
+          "id": "ph-tsh1-6",
+          "name": "Azimut Grand Hotel Tashkent",
+          "distanceKm": 4.1,
+          "totalRooms": 175,
+          "pricePerRoomNight": 540000
+        },
+        {
+          "id": "ph-tsh1-7",
+          "name": "Lotte City Hotel Tashkent Palace",
+          "distanceKm": 4.5,
+          "totalRooms": 232,
+          "pricePerRoomNight": 600000
         }
       ]
     },
@@ -346,7 +559,7 @@
         "hallSize": "2 400 m² (bo‘linadigan 4 zal)",
         "led": "10 × 4.5 m (P2.5 4K)",
         "translation": "4 tilli sinxron tarjima + 400 quloqchin",
-        "rooms": "240 ta mehmonxona xonasi (5★)",
+        "rooms": "240 ta mehmonxona xonasi (5-yulduzli)",
         "catering": "1 000 kishilik banket & kofe-breyk",
         "connectivity": "1 Gbps Wi-Fi 6 + 240 kW"
       },
@@ -381,6 +594,177 @@
           "price": 11000000,
           "vendorType": "expo_av",
           "isBackup": true
+        },
+        {
+          "id": "a-sam-catering-backup-2",
+          "category": "Keytering",
+          "name": "2× Kofe-breyk + biznes tushlik",
+          "provider": "Registon Banquet Catering (Zaxira)",
+          "price": 7600000,
+          "vendorType": "catering",
+          "isBackup": true
+        },
+        {
+          "id": "a-sam-catering-backup-3",
+          "category": "Keytering",
+          "name": "2× Kofe-breyk + biznes tushlik",
+          "provider": "Platan Event Kitchen (Zaxira)",
+          "price": 7800000,
+          "vendorType": "catering",
+          "isBackup": true
+        },
+        {
+          "id": "a-sam-catering-backup-4",
+          "category": "Keytering",
+          "name": "2× Kofe-breyk + biznes tushlik",
+          "provider": "Samarkand Silk Feast Catering (Zaxira)",
+          "price": 7500000,
+          "vendorType": "catering",
+          "isBackup": true
+        },
+        {
+          "id": "a-sam-catering-backup-5",
+          "category": "Keytering",
+          "name": "2× Kofe-breyk + biznes tushlik",
+          "provider": "Bibixonim Corporate Catering (Zaxira)",
+          "price": 7700000,
+          "vendorType": "catering",
+          "isBackup": true
+        },
+        {
+          "id": "a-sam-catering-backup-6",
+          "category": "Keytering",
+          "name": "2× Kofe-breyk + biznes tushlik",
+          "provider": "Afrosiyob Premium Catering (Zaxira)",
+          "price": 7900000,
+          "vendorType": "catering",
+          "isBackup": true
+        },
+        {
+          "id": "a-sam-catering-backup-7",
+          "category": "Keytering",
+          "name": "2× Kofe-breyk + biznes tushlik",
+          "provider": "Old City Samarkand Catering (Zaxira)",
+          "price": 7400000,
+          "vendorType": "catering",
+          "isBackup": true
+        },
+        {
+          "id": "a-sam-travel-backup-2",
+          "category": "Transport",
+          "name": "VIP shuttle avtobus va delegate transfer",
+          "provider": "Samarkand VIP Auto Fleet (Zaxira)",
+          "price": 5300000,
+          "vendorType": "transport",
+          "isBackup": true
+        },
+        {
+          "id": "a-sam-travel-backup-3",
+          "category": "Transport",
+          "name": "VIP shuttle avtobus va delegate transfer",
+          "provider": "Afrosiyob Station Transfer Pro (Zaxira)",
+          "price": 5200000,
+          "vendorType": "transport",
+          "isBackup": true
+        },
+        {
+          "id": "a-sam-travel-backup-4",
+          "category": "Transport",
+          "name": "VIP shuttle avtobus va delegate transfer",
+          "provider": "Zarafshon Coach Lines (Zaxira)",
+          "price": 5400000,
+          "vendorType": "transport",
+          "isBackup": true
+        },
+        {
+          "id": "a-sam-travel-backup-5",
+          "category": "Transport",
+          "name": "VIP shuttle avtobus va delegate transfer",
+          "provider": "Samarkand Airport Express VIP (Zaxira)",
+          "price": 5500000,
+          "vendorType": "transport",
+          "isBackup": true
+        },
+        {
+          "id": "a-sam-travel-backup-6",
+          "category": "Transport",
+          "name": "VIP shuttle avtobus va delegate transfer",
+          "provider": "Amir Temur Executive Cars (Zaxira)",
+          "price": 5600000,
+          "vendorType": "transport",
+          "isBackup": true
+        },
+        {
+          "id": "a-sam-travel-backup-7",
+          "category": "Transport",
+          "name": "VIP shuttle avtobus va delegate transfer",
+          "provider": "Silk Road Tour Bus Group (Zaxira)",
+          "price": 5100000,
+          "vendorType": "transport",
+          "isBackup": true
+        },
+        {
+          "id": "a-sam-expo-backup-2",
+          "category": "Ko‘rgazma stendlari",
+          "name": "Modulli ekspo stendlar + elektr/yoritish",
+          "provider": "Registon AV & Lighting Pro (Zaxira)",
+          "price": 14200000,
+          "vendorType": "expo_av",
+          "isBackup": true
+        },
+        {
+          "id": "a-sam-expo-backup-3",
+          "category": "Ko‘rgazma stendlari",
+          "name": "Modulli ekspo stendlar + elektr/yoritish",
+          "provider": "Silk Road Expo Constructors (Zaxira)",
+          "price": 14400000,
+          "vendorType": "expo_av",
+          "isBackup": true
+        },
+        {
+          "id": "a-sam-expo-backup-4",
+          "category": "Ko‘rgazma stendlari",
+          "name": "Modulli ekspo stendlar + elektr/yoritish",
+          "provider": "Zarafshon LED & Audio Group (Zaxira)",
+          "price": 13900000,
+          "vendorType": "expo_av",
+          "isBackup": true
+        },
+        {
+          "id": "a-sam-expo-backup-5",
+          "category": "Ko‘rgazma stendlari",
+          "name": "Modulli ekspo stendlar + elektr/yoritish",
+          "provider": "Congress Tech Samarkand (Zaxira)",
+          "price": 14500000,
+          "vendorType": "expo_av",
+          "isBackup": true
+        },
+        {
+          "id": "a-sam-expo-backup-6",
+          "category": "Ko‘rgazma stendlari",
+          "name": "Modulli ekspo stendlar + elektr/yoritish",
+          "provider": "ForumVision Technical Service (Zaxira)",
+          "price": 14100000,
+          "vendorType": "expo_av",
+          "isBackup": true
+        },
+        {
+          "id": "a-sam-expo-backup-7",
+          "category": "Ko‘rgazma stendlari",
+          "name": "Modulli ekspo stendlar + elektr/yoritish",
+          "provider": "Samarkand Media & Stage Hub (Zaxira)",
+          "price": 14300000,
+          "vendorType": "expo_av",
+          "isBackup": true
+        },
+        {
+          "id": "a-sam-expo-backup-8",
+          "category": "Ko‘rgazma stendlari",
+          "name": "Modulli ekspo stendlar + elektr/yoritish",
+          "provider": "Samarkand Stage & Sound Reserve (Zaxira)",
+          "price": 14600000,
+          "vendorType": "expo_av",
+          "isBackup": true
         }
       ],
       "maxKw": 240,
@@ -398,6 +782,48 @@
           "distanceKm": 1.2,
           "totalRooms": 250,
           "pricePerRoomNight": 610000
+        },
+        {
+          "id": "ph-sam-2",
+          "name": "Silk Road by Minyoun",
+          "distanceKm": 0.9,
+          "totalRooms": 243,
+          "pricePerRoomNight": 660000
+        },
+        {
+          "id": "ph-sam-3",
+          "name": "Hilton Samarkand Regency",
+          "distanceKm": 1.1,
+          "totalRooms": 232,
+          "pricePerRoomNight": 670000
+        },
+        {
+          "id": "ph-sam-4",
+          "name": "Movenpick Samarkand",
+          "distanceKm": 2.5,
+          "totalRooms": 162,
+          "pricePerRoomNight": 590000
+        },
+        {
+          "id": "ph-sam-5",
+          "name": "Grand Hotel Sogdiana",
+          "distanceKm": 3.1,
+          "totalRooms": 103,
+          "pricePerRoomNight": 480000
+        },
+        {
+          "id": "ph-sam-6",
+          "name": "Wellness Park Hotel Afrosiyob",
+          "distanceKm": 1.5,
+          "totalRooms": 140,
+          "pricePerRoomNight": 530000
+        },
+        {
+          "id": "ph-sam-7",
+          "name": "Zilol-Baxt Hotel Samarkand",
+          "distanceKm": 3.7,
+          "totalRooms": 95,
+          "pricePerRoomNight": 460000
         }
       ]
     },
@@ -467,6 +893,177 @@
           "price": 12400000,
           "vendorType": "expo_av",
           "isBackup": true
+        },
+        {
+          "id": "a-far-catering-backup-2",
+          "category": "Keytering",
+          "name": "2× Kofe-breyk + biznes tushlik",
+          "provider": "Farg‘ona Grand Banquet Service (Zaxira)",
+          "price": 5400000,
+          "vendorType": "catering",
+          "isBackup": true
+        },
+        {
+          "id": "a-far-catering-backup-3",
+          "category": "Keytering",
+          "name": "2× Kofe-breyk + biznes tushlik",
+          "provider": "Qo‘qon Saroy Event Catering (Zaxira)",
+          "price": 5500000,
+          "vendorType": "catering",
+          "isBackup": true
+        },
+        {
+          "id": "a-far-catering-backup-4",
+          "category": "Keytering",
+          "name": "2× Kofe-breyk + biznes tushlik",
+          "provider": "Chust & Vodiy Gourmet Kitchen (Zaxira)",
+          "price": 5300000,
+          "vendorType": "catering",
+          "isBackup": true
+        },
+        {
+          "id": "a-far-catering-backup-5",
+          "category": "Keytering",
+          "name": "2× Kofe-breyk + biznes tushlik",
+          "provider": "Rishton Milliy Ziyofat Catering (Zaxira)",
+          "price": 5200000,
+          "vendorType": "catering",
+          "isBackup": true
+        },
+        {
+          "id": "a-far-catering-backup-6",
+          "category": "Keytering",
+          "name": "2× Kofe-breyk + biznes tushlik",
+          "provider": "Al-Farg‘oniy Corporate Catering (Zaxira)",
+          "price": 5600000,
+          "vendorType": "catering",
+          "isBackup": true
+        },
+        {
+          "id": "a-far-catering-backup-7",
+          "category": "Keytering",
+          "name": "2× Kofe-breyk + biznes tushlik",
+          "provider": "Vodiy Business Lunch Service (Zaxira)",
+          "price": 5100000,
+          "vendorType": "catering",
+          "isBackup": true
+        },
+        {
+          "id": "a-far-travel-backup-2",
+          "category": "Transport",
+          "name": "VIP shuttle avtobus va delegate transfer",
+          "provider": "Vodiy VIP Transfer & Shuttle (Zaxira)",
+          "price": 4300000,
+          "vendorType": "transport",
+          "isBackup": true
+        },
+        {
+          "id": "a-far-travel-backup-3",
+          "category": "Transport",
+          "name": "VIP shuttle avtobus va delegate transfer",
+          "provider": "Farg‘ona Airport Express Fleet (Zaxira)",
+          "price": 4200000,
+          "vendorType": "transport",
+          "isBackup": true
+        },
+        {
+          "id": "a-far-travel-backup-4",
+          "category": "Transport",
+          "name": "VIP shuttle avtobus va delegate transfer",
+          "provider": "Qo‘qon–Farg‘ona Business Coaches (Zaxira)",
+          "price": 4400000,
+          "vendorType": "transport",
+          "isBackup": true
+        },
+        {
+          "id": "a-far-travel-backup-5",
+          "category": "Transport",
+          "name": "VIP shuttle avtobus va delegate transfer",
+          "provider": "Marg‘ilon Delegate Transport (Zaxira)",
+          "price": 4100000,
+          "vendorType": "transport",
+          "isBackup": true
+        },
+        {
+          "id": "a-far-travel-backup-6",
+          "category": "Transport",
+          "name": "VIP shuttle avtobus va delegate transfer",
+          "provider": "Vodiy Comfort Bus Line (Zaxira)",
+          "price": 4350000,
+          "vendorType": "transport",
+          "isBackup": true
+        },
+        {
+          "id": "a-far-travel-backup-7",
+          "category": "Transport",
+          "name": "VIP shuttle avtobus va delegate transfer",
+          "provider": "Al-Farg‘oniy VIP Chauffeur (Zaxira)",
+          "price": 4500000,
+          "vendorType": "transport",
+          "isBackup": true
+        },
+        {
+          "id": "a-far-expo-backup-2",
+          "category": "Ko‘rgazma stendlari",
+          "name": "Modulli ekspo stendlar + elektr/yoritish",
+          "provider": "Fergana Pro Light & Sound (Zaxira)",
+          "price": 11200000,
+          "vendorType": "expo_av",
+          "isBackup": true
+        },
+        {
+          "id": "a-far-expo-backup-3",
+          "category": "Ko‘rgazma stendlari",
+          "name": "Modulli ekspo stendlar + elektr/yoritish",
+          "provider": "Vodiy Expo Booth Studio (Zaxira)",
+          "price": 11400000,
+          "vendorType": "expo_av",
+          "isBackup": true
+        },
+        {
+          "id": "a-far-expo-backup-4",
+          "category": "Ko‘rgazma stendlari",
+          "name": "Modulli ekspo stendlar + elektr/yoritish",
+          "provider": "Marg‘ilon Event Tech Group (Zaxira)",
+          "price": 10900000,
+          "vendorType": "expo_av",
+          "isBackup": true
+        },
+        {
+          "id": "a-far-expo-backup-5",
+          "category": "Ko‘rgazma stendlari",
+          "name": "Modulli ekspo stendlar + elektr/yoritish",
+          "provider": "Fergana LED Screen Rental (Zaxira)",
+          "price": 11500000,
+          "vendorType": "expo_av",
+          "isBackup": true
+        },
+        {
+          "id": "a-far-expo-backup-6",
+          "category": "Ko‘rgazma stendlari",
+          "name": "Modulli ekspo stendlar + elektr/yoritish",
+          "provider": "Valley Conference AV Pro (Zaxira)",
+          "price": 11100000,
+          "vendorType": "expo_av",
+          "isBackup": true
+        },
+        {
+          "id": "a-far-expo-backup-7",
+          "category": "Ko‘rgazma stendlari",
+          "name": "Modulli ekspo stendlar + elektr/yoritish",
+          "provider": "Vodiy Technical Production (Zaxira)",
+          "price": 11300000,
+          "vendorType": "expo_av",
+          "isBackup": true
+        },
+        {
+          "id": "a-far-expo-backup-8",
+          "category": "Ko‘rgazma stendlari",
+          "name": "Modulli ekspo stendlar + elektr/yoritish",
+          "provider": "Vodiy Stage & Audio Reserve (Zaxira)",
+          "price": 11600000,
+          "vendorType": "expo_av",
+          "isBackup": true
         }
       ],
       "maxKw": 200,
@@ -484,8 +1081,932 @@
           "distanceKm": 1.4,
           "totalRooms": 220,
           "pricePerRoomNight": 400000
+        },
+        {
+          "id": "ph-far-2",
+          "name": "Grand Fergana Hotel",
+          "distanceKm": 1.8,
+          "totalRooms": 180,
+          "pricePerRoomNight": 420000
+        },
+        {
+          "id": "ph-far-3",
+          "name": "Club 777 Hotel Fergana",
+          "distanceKm": 2.2,
+          "totalRooms": 140,
+          "pricePerRoomNight": 390000
+        },
+        {
+          "id": "ph-far-4",
+          "name": "Tantana Plaza Hotel Fergana",
+          "distanceKm": 2.6,
+          "totalRooms": 160,
+          "pricePerRoomNight": 410000
+        },
+        {
+          "id": "ph-far-5",
+          "name": "Voyage Hotel Fergana",
+          "distanceKm": 3.0,
+          "totalRooms": 120,
+          "pricePerRoomNight": 380000
+        },
+        {
+          "id": "ph-far-6",
+          "name": "Marg‘ilon Silk Boutique Hotel",
+          "distanceKm": 3.5,
+          "totalRooms": 130,
+          "pricePerRoomNight": 395000
+        },
+        {
+          "id": "ph-far-7",
+          "name": "Vodiy Grand Palace Hotel",
+          "distanceKm": 3.9,
+          "totalRooms": 190,
+          "pricePerRoomNight": 430000
         }
       ]
+    },
+    {
+      "id": "v-tsh-2",
+      "name": "InterContinental Tashkent Grand Ballroom",
+      "city": "Toshkent shahri",
+      "regionKey": "toshkent_city",
+      "address": "Shahrisabz ko‘chasi, 2, Toshkent",
+      "archType": "hotel",
+      "archLabel": "5-yulduzli Xalqaro Konferens-Mehmonxona",
+      "powerKw": "320 kW • 2 200 m² Ekspo",
+      "formats": [
+        "Konferensiya & Forum",
+        "Ko‘rgazma & Ekspo",
+        "Korporativ Sammit"
+      ],
+      "capacity": 900,
+      "zones": {
+        "conference": 900,
+        "expoSqm": 2200,
+        "rooms": 216
+      },
+      "pricePerDay": 32000000,
+      "verified": true,
+      "featured": false,
+      "palette": [
+        "#0F766E",
+        "#134E4A",
+        "#CCFBF1"
+      ],
+      "specs": {
+        "hallSize": "2 200 m² konferens va ekspo hudud",
+        "led": "4K P2.5 LED ekran + sahna yoritish tizimi",
+        "translation": "4 tilli sinxron tarjima kabinasi",
+        "rooms": "216 ta hamkor xona fondi",
+        "catering": "Kofe-breyk va gala-banket zonasi",
+        "connectivity": "1 Gbps Wi-Fi 6 + 320 kW 3-faza"
+      },
+      "bookedDays": [],
+      "pendingDays": [],
+      "addons": [],
+      "maxKw": 320,
+      "partnerHotels": []
+    },
+    {
+      "id": "v-tsh-3",
+      "name": "Hyatt Regency Tashkent Conference Center",
+      "city": "Toshkent shahri",
+      "regionKey": "toshkent_city",
+      "address": "Alisher Navoiy ko‘chasi, 1A, Toshkent",
+      "archType": "hotel",
+      "archLabel": "5-yulduzli Kongress Ballroom",
+      "powerKw": "260 kW • 1 600 m² Ekspo",
+      "formats": [
+        "Konferensiya & Forum",
+        "Ko‘rgazma & Ekspo",
+        "Korporativ Sammit"
+      ],
+      "capacity": 600,
+      "zones": {
+        "conference": 600,
+        "expoSqm": 1600,
+        "rooms": 247
+      },
+      "pricePerDay": 29000000,
+      "verified": true,
+      "featured": false,
+      "palette": [
+        "#1D4ED8",
+        "#1E3A8A",
+        "#DBEAFE"
+      ],
+      "specs": {
+        "hallSize": "1 600 m² konferens va ekspo hudud",
+        "led": "4K P2.5 LED ekran + sahna yoritish tizimi",
+        "translation": "4 tilli sinxron tarjima kabinasi",
+        "rooms": "247 ta hamkor xona fondi",
+        "catering": "Kofe-breyk va gala-banket zonasi",
+        "connectivity": "1 Gbps Wi-Fi 6 + 260 kW 3-faza"
+      },
+      "bookedDays": [],
+      "pendingDays": [],
+      "addons": [],
+      "maxKw": 260,
+      "partnerHotels": []
+    },
+    {
+      "id": "v-tsh-4",
+      "name": "JW Marriott Hotel Tashkent Forum Hall",
+      "city": "Toshkent shahri",
+      "regionKey": "toshkent_city",
+      "address": "Botir Zokirov ko‘chasi, 5-7, Toshkent",
+      "archType": "hotel",
+      "archLabel": "5-yulduzli Premium Forum Zali",
+      "powerKw": "240 kW • 1 500 m² Ekspo",
+      "formats": [
+        "Konferensiya & Forum",
+        "Ko‘rgazma & Ekspo",
+        "Korporativ Sammit"
+      ],
+      "capacity": 600,
+      "zones": {
+        "conference": 600,
+        "expoSqm": 1500,
+        "rooms": 220
+      },
+      "pricePerDay": 30000000,
+      "verified": true,
+      "featured": false,
+      "palette": [
+        "#7C2D12",
+        "#431407",
+        "#FFEDD5"
+      ],
+      "specs": {
+        "hallSize": "1 500 m² konferens va ekspo hudud",
+        "led": "4K P2.5 LED ekran + sahna yoritish tizimi",
+        "translation": "4 tilli sinxron tarjima kabinasi",
+        "rooms": "220 ta hamkor xona fondi",
+        "catering": "Kofe-breyk va gala-banket zonasi",
+        "connectivity": "1 Gbps Wi-Fi 6 + 240 kW 3-faza"
+      },
+      "bookedDays": [],
+      "pendingDays": [],
+      "addons": [],
+      "maxKw": 240,
+      "partnerHotels": []
+    },
+    {
+      "id": "v-tsh-5",
+      "name": "Hilton Tashkent City Grand Ballroom",
+      "city": "Toshkent shahri",
+      "regionKey": "toshkent_city",
+      "address": "O‘qchi ko‘chasi, 1, Tashkent City",
+      "archType": "hotel",
+      "archLabel": "5-yulduzli Tashkent City Ballroom",
+      "powerKw": "220 kW • 1 400 m² Ekspo",
+      "formats": [
+        "Konferensiya & Forum",
+        "Ko‘rgazma & Ekspo",
+        "Korporativ Sammit"
+      ],
+      "capacity": 500,
+      "zones": {
+        "conference": 500,
+        "expoSqm": 1400,
+        "rooms": 257
+      },
+      "pricePerDay": 28000000,
+      "verified": true,
+      "featured": false,
+      "palette": [
+        "#B45309",
+        "#78350F",
+        "#FEF3C7"
+      ],
+      "specs": {
+        "hallSize": "1 400 m² konferens va ekspo hudud",
+        "led": "4K P2.5 LED ekran + sahna yoritish tizimi",
+        "translation": "4 tilli sinxron tarjima kabinasi",
+        "rooms": "257 ta hamkor xona fondi",
+        "catering": "Kofe-breyk va gala-banket zonasi",
+        "connectivity": "1 Gbps Wi-Fi 6 + 220 kW 3-faza"
+      },
+      "bookedDays": [],
+      "pendingDays": [],
+      "addons": [],
+      "maxKw": 220,
+      "partnerHotels": []
+    },
+    {
+      "id": "v-tsh-6",
+      "name": "Wyndham Tashkent Silk Road Hall",
+      "city": "Toshkent shahri",
+      "regionKey": "toshkent_city",
+      "address": "Amir Temur shoh ko‘chasi, 7/8, Toshkent",
+      "archType": "hotel",
+      "archLabel": "4-yulduzli Biznes Konferens-Markaz",
+      "powerKw": "200 kW • 1 200 m² Ekspo",
+      "formats": [
+        "Konferensiya & Forum",
+        "Ko‘rgazma & Ekspo",
+        "Korporativ Sammit"
+      ],
+      "capacity": 500,
+      "zones": {
+        "conference": 500,
+        "expoSqm": 1200,
+        "rooms": 206
+      },
+      "pricePerDay": 22000000,
+      "verified": true,
+      "featured": false,
+      "palette": [
+        "#047857",
+        "#064E3B",
+        "#D1FAE5"
+      ],
+      "specs": {
+        "hallSize": "1 200 m² konferens va ekspo hudud",
+        "led": "4K P2.5 LED ekran + sahna yoritish tizimi",
+        "translation": "4 tilli sinxron tarjima kabinasi",
+        "rooms": "206 ta hamkor xona fondi",
+        "catering": "Kofe-breyk va gala-banket zonasi",
+        "connectivity": "1 Gbps Wi-Fi 6 + 200 kW 3-faza"
+      },
+      "bookedDays": [],
+      "pendingDays": [],
+      "addons": [],
+      "maxKw": 200,
+      "partnerHotels": []
+    },
+    {
+      "id": "v-tsh-7",
+      "name": "Azimut Grand Hotel Tashkent Conference",
+      "city": "Toshkent shahri",
+      "regionKey": "toshkent_city",
+      "address": "Amir Temur shoh ko‘chasi, 107A, Toshkent",
+      "archType": "congress",
+      "archLabel": "Biznes Forum va Sammit Zali",
+      "powerKw": "180 kW • 1 100 m² Ekspo",
+      "formats": [
+        "Konferensiya & Forum",
+        "Ko‘rgazma & Ekspo",
+        "Korporativ Sammit"
+      ],
+      "capacity": 500,
+      "zones": {
+        "conference": 500,
+        "expoSqm": 1100,
+        "rooms": 175
+      },
+      "pricePerDay": 20000000,
+      "verified": true,
+      "featured": false,
+      "palette": [
+        "#4338CA",
+        "#312E81",
+        "#E0E7FF"
+      ],
+      "specs": {
+        "hallSize": "1 100 m² konferens va ekspo hudud",
+        "led": "4K P2.5 LED ekran + sahna yoritish tizimi",
+        "translation": "4 tilli sinxron tarjima kabinasi",
+        "rooms": "175 ta hamkor xona fondi",
+        "catering": "Kofe-breyk va gala-banket zonasi",
+        "connectivity": "1 Gbps Wi-Fi 6 + 180 kW 3-faza"
+      },
+      "bookedDays": [],
+      "pendingDays": [],
+      "addons": [],
+      "maxKw": 180,
+      "partnerHotels": []
+    },
+    {
+      "id": "v-tsh-8",
+      "name": "DoubleTree by Hilton Tashkent Ballroom",
+      "city": "Toshkent shahri",
+      "regionKey": "toshkent_city",
+      "address": "Mahtumquli ko‘chasi, Toshkent",
+      "archType": "hotel",
+      "archLabel": "5-yulduzli Zamonaviy Konferens-Zal",
+      "powerKw": "160 kW • 950 m² Ekspo",
+      "formats": [
+        "Konferensiya & Forum",
+        "Ko‘rgazma & Ekspo",
+        "Korporativ Sammit"
+      ],
+      "capacity": 350,
+      "zones": {
+        "conference": 350,
+        "expoSqm": 950,
+        "rooms": 163
+      },
+      "pricePerDay": 19000000,
+      "verified": true,
+      "featured": false,
+      "palette": [
+        "#9D174D",
+        "#831843",
+        "#FCE7F3"
+      ],
+      "specs": {
+        "hallSize": "950 m² konferens va ekspo hudud",
+        "led": "4K P2.5 LED ekran + sahna yoritish tizimi",
+        "translation": "4 tilli sinxron tarjima kabinasi",
+        "rooms": "163 ta hamkor xona fondi",
+        "catering": "Kofe-breyk va gala-banket zonasi",
+        "connectivity": "1 Gbps Wi-Fi 6 + 160 kW 3-faza"
+      },
+      "bookedDays": [],
+      "pendingDays": [],
+      "addons": [],
+      "maxKw": 160,
+      "partnerHotels": []
+    },
+    {
+      "id": "v-sam-2",
+      "name": "Silk Road by Minyoun Grand Hall",
+      "city": "Samarqand",
+      "regionKey": "samarqand",
+      "address": "Eshkak eshish kanali, Silk Road Samarkand",
+      "archType": "resort",
+      "archLabel": "5-yulduzli Xalqaro Kurort Kongress Zali",
+      "powerKw": "260 kW • 1 800 m² Ekspo",
+      "formats": [
+        "Konferensiya & Forum",
+        "Ko‘rgazma & Ekspo",
+        "Korporativ Sammit"
+      ],
+      "capacity": 530,
+      "zones": {
+        "conference": 530,
+        "expoSqm": 1800,
+        "rooms": 243
+      },
+      "pricePerDay": 25000000,
+      "verified": true,
+      "featured": false,
+      "palette": [
+        "#0E7490",
+        "#164E63",
+        "#CFFAFE"
+      ],
+      "specs": {
+        "hallSize": "1 800 m² konferens va ekspo hudud",
+        "led": "4K P2.5 LED ekran + sahna yoritish tizimi",
+        "translation": "4 tilli sinxron tarjima kabinasi",
+        "rooms": "243 ta hamkor xona fondi",
+        "catering": "Kofe-breyk va gala-banket zonasi",
+        "connectivity": "1 Gbps Wi-Fi 6 + 260 kW 3-faza"
+      },
+      "bookedDays": [],
+      "pendingDays": [],
+      "addons": [],
+      "maxKw": 260,
+      "partnerHotels": []
+    },
+    {
+      "id": "v-sam-3",
+      "name": "Hilton Samarkand Regency Ballroom",
+      "city": "Samarqand",
+      "regionKey": "samarqand",
+      "address": "Eshkak eshish kanali, Samarqand",
+      "archType": "hotel",
+      "archLabel": "5-yulduzli Sammit va Forum Zali",
+      "powerKw": "240 kW • 1 500 m² Ekspo",
+      "formats": [
+        "Konferensiya & Forum",
+        "Ko‘rgazma & Ekspo",
+        "Korporativ Sammit"
+      ],
+      "capacity": 500,
+      "zones": {
+        "conference": 500,
+        "expoSqm": 1500,
+        "rooms": 232
+      },
+      "pricePerDay": 24000000,
+      "verified": true,
+      "featured": false,
+      "palette": [
+        "#B45309",
+        "#78350F",
+        "#FEF3C7"
+      ],
+      "specs": {
+        "hallSize": "1 500 m² konferens va ekspo hudud",
+        "led": "4K P2.5 LED ekran + sahna yoritish tizimi",
+        "translation": "4 tilli sinxron tarjima kabinasi",
+        "rooms": "232 ta hamkor xona fondi",
+        "catering": "Kofe-breyk va gala-banket zonasi",
+        "connectivity": "1 Gbps Wi-Fi 6 + 240 kW 3-faza"
+      },
+      "bookedDays": [],
+      "pendingDays": [],
+      "addons": [],
+      "maxKw": 240,
+      "partnerHotels": []
+    },
+    {
+      "id": "v-sam-4",
+      "name": "Movenpick Samarkand Conference Hall",
+      "city": "Samarqand",
+      "regionKey": "samarqand",
+      "address": "Shohruh Mirzo ko‘chasi, 52, Samarqand",
+      "archType": "hotel",
+      "archLabel": "5-yulduzli Shahar Markazi Konferens-Zali",
+      "powerKw": "180 kW • 1 100 m² Ekspo",
+      "formats": [
+        "Konferensiya & Forum",
+        "Ko‘rgazma & Ekspo",
+        "Korporativ Sammit"
+      ],
+      "capacity": 350,
+      "zones": {
+        "conference": 350,
+        "expoSqm": 1100,
+        "rooms": 162
+      },
+      "pricePerDay": 18000000,
+      "verified": true,
+      "featured": false,
+      "palette": [
+        "#1D4ED8",
+        "#1E3A8A",
+        "#DBEAFE"
+      ],
+      "specs": {
+        "hallSize": "1 100 m² konferens va ekspo hudud",
+        "led": "4K P2.5 LED ekran + sahna yoritish tizimi",
+        "translation": "4 tilli sinxron tarjima kabinasi",
+        "rooms": "162 ta hamkor xona fondi",
+        "catering": "Kofe-breyk va gala-banket zonasi",
+        "connectivity": "1 Gbps Wi-Fi 6 + 180 kW 3-faza"
+      },
+      "bookedDays": [],
+      "pendingDays": [],
+      "addons": [],
+      "maxKw": 180,
+      "partnerHotels": []
+    },
+    {
+      "id": "v-sam-5",
+      "name": "Registon Plaza Forum & Congress Hall",
+      "city": "Samarqand",
+      "regionKey": "samarqand",
+      "address": "Universitet xiyoboni, 14, Samarqand",
+      "archType": "congress",
+      "archLabel": "Kongress va Biznes Forum Markazi",
+      "powerKw": "190 kW • 1 200 m² Ekspo",
+      "formats": [
+        "Konferensiya & Forum",
+        "Ko‘rgazma & Ekspo",
+        "Korporativ Sammit"
+      ],
+      "capacity": 420,
+      "zones": {
+        "conference": 420,
+        "expoSqm": 1200,
+        "rooms": 150
+      },
+      "pricePerDay": 17000000,
+      "verified": true,
+      "featured": false,
+      "palette": [
+        "#0F766E",
+        "#134E4A",
+        "#CCFBF1"
+      ],
+      "specs": {
+        "hallSize": "1 200 m² konferens va ekspo hudud",
+        "led": "4K P2.5 LED ekran + sahna yoritish tizimi",
+        "translation": "4 tilli sinxron tarjima kabinasi",
+        "rooms": "150 ta hamkor xona fondi",
+        "catering": "Kofe-breyk va gala-banket zonasi",
+        "connectivity": "1 Gbps Wi-Fi 6 + 190 kW 3-faza"
+      },
+      "bookedDays": [],
+      "pendingDays": [],
+      "addons": [],
+      "maxKw": 190,
+      "partnerHotels": []
+    },
+    {
+      "id": "v-sam-6",
+      "name": "Grand Hotel Sogdiana Summit Hall",
+      "city": "Samarqand",
+      "regionKey": "samarqand",
+      "address": "Narpay ko‘chasi, 76A, Samarqand",
+      "archType": "hotel",
+      "archLabel": "Biznes Konferens-Zal",
+      "powerKw": "140 kW • 800 m² Ekspo",
+      "formats": [
+        "Konferensiya & Forum",
+        "Ko‘rgazma & Ekspo",
+        "Korporativ Sammit"
+      ],
+      "capacity": 250,
+      "zones": {
+        "conference": 250,
+        "expoSqm": 800,
+        "rooms": 103
+      },
+      "pricePerDay": 14000000,
+      "verified": true,
+      "featured": false,
+      "palette": [
+        "#6D28D9",
+        "#4C1D95",
+        "#EDE9FE"
+      ],
+      "specs": {
+        "hallSize": "800 m² konferens va ekspo hudud",
+        "led": "4K P2.5 LED ekran + sahna yoritish tizimi",
+        "translation": "4 tilli sinxron tarjima kabinasi",
+        "rooms": "103 ta hamkor xona fondi",
+        "catering": "Kofe-breyk va gala-banket zonasi",
+        "connectivity": "1 Gbps Wi-Fi 6 + 140 kW 3-faza"
+      },
+      "bookedDays": [],
+      "pendingDays": [],
+      "addons": [],
+      "maxKw": 140,
+      "partnerHotels": []
+    },
+    {
+      "id": "v-sam-7",
+      "name": "Wellness Park Hotel Afrosiyob Hall",
+      "city": "Samarqand",
+      "regionKey": "samarqand",
+      "address": "Silk Road Turistik Majmuasi, Samarqand",
+      "archType": "resort",
+      "archLabel": "Wellness & Incentive Konferens-Zali",
+      "powerKw": "150 kW • 900 m² Ekspo",
+      "formats": [
+        "Konferensiya & Forum",
+        "Ko‘rgazma & Ekspo",
+        "Korporativ Sammit"
+      ],
+      "capacity": 280,
+      "zones": {
+        "conference": 280,
+        "expoSqm": 900,
+        "rooms": 140
+      },
+      "pricePerDay": 15500000,
+      "verified": true,
+      "featured": false,
+      "palette": [
+        "#15803D",
+        "#14532D",
+        "#DCFCE7"
+      ],
+      "specs": {
+        "hallSize": "900 m² konferens va ekspo hudud",
+        "led": "4K P2.5 LED ekran + sahna yoritish tizimi",
+        "translation": "4 tilli sinxron tarjima kabinasi",
+        "rooms": "140 ta hamkor xona fondi",
+        "catering": "Kofe-breyk va gala-banket zonasi",
+        "connectivity": "1 Gbps Wi-Fi 6 + 150 kW 3-faza"
+      },
+      "bookedDays": [],
+      "pendingDays": [],
+      "addons": [],
+      "maxKw": 150,
+      "partnerHotels": []
+    },
+    {
+      "id": "v-sam-8",
+      "name": "Zilol-Baxt Business Conference Center",
+      "city": "Samarqand",
+      "regionKey": "samarqand",
+      "address": "Gulobod ko‘chasi, 5, Samarqand",
+      "archType": "hotel",
+      "archLabel": "4-yulduzli Hududiy Forum Zali",
+      "powerKw": "130 kW • 700 m² Ekspo",
+      "formats": [
+        "Konferensiya & Forum",
+        "Ko‘rgazma & Ekspo",
+        "Korporativ Sammit"
+      ],
+      "capacity": 220,
+      "zones": {
+        "conference": 220,
+        "expoSqm": 700,
+        "rooms": 95
+      },
+      "pricePerDay": 13000000,
+      "verified": true,
+      "featured": false,
+      "palette": [
+        "#9A3412",
+        "#7C2D12",
+        "#FFEDD5"
+      ],
+      "specs": {
+        "hallSize": "700 m² konferens va ekspo hudud",
+        "led": "4K P2.5 LED ekran + sahna yoritish tizimi",
+        "translation": "4 tilli sinxron tarjima kabinasi",
+        "rooms": "95 ta hamkor xona fondi",
+        "catering": "Kofe-breyk va gala-banket zonasi",
+        "connectivity": "1 Gbps Wi-Fi 6 + 130 kW 3-faza"
+      },
+      "bookedDays": [],
+      "pendingDays": [],
+      "addons": [],
+      "maxKw": 130,
+      "partnerHotels": []
+    },
+    {
+      "id": "v-far-2",
+      "name": "Vodiy Grand Congress & Forum Hall",
+      "city": "Farg‘ona",
+      "regionKey": "fargona",
+      "address": "Mustaqillik ko‘chasi, 18, Farg‘ona",
+      "archType": "congress",
+      "archLabel": "Hududiy Kongress Markazi",
+      "powerKw": "260 kW • 2 000 m² Ekspo",
+      "formats": [
+        "Konferensiya & Forum",
+        "Ko‘rgazma & Ekspo",
+        "Korporativ Sammit"
+      ],
+      "capacity": 600,
+      "zones": {
+        "conference": 600,
+        "expoSqm": 2000,
+        "rooms": 190
+      },
+      "pricePerDay": 16000000,
+      "verified": true,
+      "featured": false,
+      "palette": [
+        "#0F766E",
+        "#134E4A",
+        "#CCFBF1"
+      ],
+      "specs": {
+        "hallSize": "2 000 m² konferens va ekspo hudud",
+        "led": "4K P2.5 LED ekran + sahna yoritish tizimi",
+        "translation": "4 tilli sinxron tarjima kabinasi",
+        "rooms": "190 ta hamkor xona fondi",
+        "catering": "Kofe-breyk va gala-banket zonasi",
+        "connectivity": "1 Gbps Wi-Fi 6 + 260 kW 3-faza"
+      },
+      "bookedDays": [],
+      "pendingDays": [],
+      "addons": [],
+      "maxKw": 260,
+      "partnerHotels": []
+    },
+    {
+      "id": "v-far-3",
+      "name": "Asia Fergana Conference Ballroom",
+      "city": "Farg‘ona",
+      "regionKey": "fargona",
+      "address": "Al-Farg‘oniy ko‘chasi, 22, Farg‘ona",
+      "archType": "hotel",
+      "archLabel": "4-yulduzli Biznes Ballroom",
+      "powerKw": "180 kW • 1 200 m² Ekspo",
+      "formats": [
+        "Konferensiya & Forum",
+        "Ko‘rgazma & Ekspo",
+        "Korporativ Sammit"
+      ],
+      "capacity": 420,
+      "zones": {
+        "conference": 420,
+        "expoSqm": 1200,
+        "rooms": 220
+      },
+      "pricePerDay": 13500000,
+      "verified": true,
+      "featured": false,
+      "palette": [
+        "#1D4ED8",
+        "#1E3A8A",
+        "#DBEAFE"
+      ],
+      "specs": {
+        "hallSize": "1 200 m² konferens va ekspo hudud",
+        "led": "4K P2.5 LED ekran + sahna yoritish tizimi",
+        "translation": "4 tilli sinxron tarjima kabinasi",
+        "rooms": "220 ta hamkor xona fondi",
+        "catering": "Kofe-breyk va gala-banket zonasi",
+        "connectivity": "1 Gbps Wi-Fi 6 + 180 kW 3-faza"
+      },
+      "bookedDays": [],
+      "pendingDays": [],
+      "addons": [],
+      "maxKw": 180,
+      "partnerHotels": []
+    },
+    {
+      "id": "v-far-4",
+      "name": "Grand Fergana Business Center Hall",
+      "city": "Farg‘ona",
+      "regionKey": "fargona",
+      "address": "Sayilgoh ko‘chasi, 10, Farg‘ona",
+      "archType": "hotel",
+      "archLabel": "4-yulduzli Konferens-Zal",
+      "powerKw": "160 kW • 1 000 m² Ekspo",
+      "formats": [
+        "Konferensiya & Forum",
+        "Ko‘rgazma & Ekspo",
+        "Korporativ Sammit"
+      ],
+      "capacity": 360,
+      "zones": {
+        "conference": 360,
+        "expoSqm": 1000,
+        "rooms": 180
+      },
+      "pricePerDay": 12500000,
+      "verified": true,
+      "featured": false,
+      "palette": [
+        "#B45309",
+        "#78350F",
+        "#FEF3C7"
+      ],
+      "specs": {
+        "hallSize": "1 000 m² konferens va ekspo hudud",
+        "led": "4K P2.5 LED ekran + sahna yoritish tizimi",
+        "translation": "4 tilli sinxron tarjima kabinasi",
+        "rooms": "180 ta hamkor xona fondi",
+        "catering": "Kofe-breyk va gala-banket zonasi",
+        "connectivity": "1 Gbps Wi-Fi 6 + 160 kW 3-faza"
+      },
+      "bookedDays": [],
+      "pendingDays": [],
+      "addons": [],
+      "maxKw": 160,
+      "partnerHotels": []
+    },
+    {
+      "id": "v-far-5",
+      "name": "Marg‘ilon Silk Expo & Summit Hall",
+      "city": "Farg‘ona",
+      "regionKey": "fargona",
+      "address": "Mustaqillik ko‘chasi, 45, Marg‘ilon",
+      "archType": "expo",
+      "archLabel": "Ipak va Hunarmandchilik Ekspo Zali",
+      "powerKw": "220 kW • 1 800 m² Ekspo",
+      "formats": [
+        "Konferensiya & Forum",
+        "Ko‘rgazma & Ekspo",
+        "Korporativ Sammit"
+      ],
+      "capacity": 480,
+      "zones": {
+        "conference": 480,
+        "expoSqm": 1800,
+        "rooms": 130
+      },
+      "pricePerDay": 14500000,
+      "verified": true,
+      "featured": false,
+      "palette": [
+        "#7C2D12",
+        "#431407",
+        "#FFEDD5"
+      ],
+      "specs": {
+        "hallSize": "1 800 m² konferens va ekspo hudud",
+        "led": "4K P2.5 LED ekran + sahna yoritish tizimi",
+        "translation": "4 tilli sinxron tarjima kabinasi",
+        "rooms": "130 ta hamkor xona fondi",
+        "catering": "Kofe-breyk va gala-banket zonasi",
+        "connectivity": "1 Gbps Wi-Fi 6 + 220 kW 3-faza"
+      },
+      "bookedDays": [],
+      "pendingDays": [],
+      "addons": [],
+      "maxKw": 220,
+      "partnerHotels": []
+    },
+    {
+      "id": "v-far-6",
+      "name": "Qo‘qon Saroy Convention Hall",
+      "city": "Farg‘ona",
+      "regionKey": "fargona",
+      "address": "Istiqlol ko‘chasi, 9, Qo‘qon",
+      "archType": "congress",
+      "archLabel": "Vodiy Sammit va Forum Zali",
+      "powerKw": "170 kW • 1 300 m² Ekspo",
+      "formats": [
+        "Konferensiya & Forum",
+        "Ko‘rgazma & Ekspo",
+        "Korporativ Sammit"
+      ],
+      "capacity": 400,
+      "zones": {
+        "conference": 400,
+        "expoSqm": 1300,
+        "rooms": 140
+      },
+      "pricePerDay": 13000000,
+      "verified": true,
+      "featured": false,
+      "palette": [
+        "#6D28D9",
+        "#4C1D95",
+        "#EDE9FE"
+      ],
+      "specs": {
+        "hallSize": "1 300 m² konferens va ekspo hudud",
+        "led": "4K P2.5 LED ekran + sahna yoritish tizimi",
+        "translation": "4 tilli sinxron tarjima kabinasi",
+        "rooms": "140 ta hamkor xona fondi",
+        "catering": "Kofe-breyk va gala-banket zonasi",
+        "connectivity": "1 Gbps Wi-Fi 6 + 170 kW 3-faza"
+      },
+      "bookedDays": [],
+      "pendingDays": [],
+      "addons": [],
+      "maxKw": 170,
+      "partnerHotels": []
+    },
+    {
+      "id": "v-far-7",
+      "name": "Tantana Plaza Fergana Ballroom",
+      "city": "Farg‘ona",
+      "regionKey": "fargona",
+      "address": "Navoiy ko‘chasi, 31, Farg‘ona",
+      "archType": "hotel",
+      "archLabel": "Banket va Konferens-Majmua",
+      "powerKw": "150 kW • 950 m² Ekspo",
+      "formats": [
+        "Konferensiya & Forum",
+        "Ko‘rgazma & Ekspo",
+        "Korporativ Sammit"
+      ],
+      "capacity": 340,
+      "zones": {
+        "conference": 340,
+        "expoSqm": 950,
+        "rooms": 160
+      },
+      "pricePerDay": 12000000,
+      "verified": true,
+      "featured": false,
+      "palette": [
+        "#047857",
+        "#064E3B",
+        "#D1FAE5"
+      ],
+      "specs": {
+        "hallSize": "950 m² konferens va ekspo hudud",
+        "led": "4K P2.5 LED ekran + sahna yoritish tizimi",
+        "translation": "4 tilli sinxron tarjima kabinasi",
+        "rooms": "160 ta hamkor xona fondi",
+        "catering": "Kofe-breyk va gala-banket zonasi",
+        "connectivity": "1 Gbps Wi-Fi 6 + 150 kW 3-faza"
+      },
+      "bookedDays": [],
+      "pendingDays": [],
+      "addons": [],
+      "maxKw": 150,
+      "partnerHotels": []
+    },
+    {
+      "id": "v-far-8",
+      "name": "Al-Farg‘oniy Innovation & Tech Forum Hall",
+      "city": "Farg‘ona",
+      "regionKey": "fargona",
+      "address": "Ahmad al-Farg‘oniy shoh ko‘chasi, 54, Farg‘ona",
+      "archType": "congress",
+      "archLabel": "Texnopark & Startup Forum Zali",
+      "powerKw": "240 kW • 1 600 m² Ekspo",
+      "formats": [
+        "Konferensiya & Forum",
+        "Ko‘rgazma & Ekspo",
+        "Korporativ Sammit"
+      ],
+      "capacity": 520,
+      "zones": {
+        "conference": 520,
+        "expoSqm": 1600,
+        "rooms": 150
+      },
+      "pricePerDay": 15000000,
+      "verified": true,
+      "featured": false,
+      "palette": [
+        "#4338CA",
+        "#312E81",
+        "#E0E7FF"
+      ],
+      "specs": {
+        "hallSize": "1 600 m² konferens va ekspo hudud",
+        "led": "4K P2.5 LED ekran + sahna yoritish tizimi",
+        "translation": "4 tilli sinxron tarjima kabinasi",
+        "rooms": "150 ta hamkor xona fondi",
+        "catering": "Kofe-breyk va gala-banket zonasi",
+        "connectivity": "1 Gbps Wi-Fi 6 + 240 kW 3-faza"
+      },
+      "bookedDays": [],
+      "pendingDays": [],
+      "addons": [],
+      "maxKw": 240,
+      "partnerHotels": []
     }
   ],
   "initialBookings": [

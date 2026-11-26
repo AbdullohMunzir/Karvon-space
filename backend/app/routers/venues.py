@@ -37,13 +37,26 @@ def _next_free(free: set[int], from_day: int) -> int | None:
     return (after or before or [None])[0]
 
 
-def _pool_rooms(db: Session, venue_ids: list[str]) -> dict[str, int]:
-    rows = db.execute(
-        select(m.PartnerHotel.near_venue_id, func.sum(m.PartnerHotel.total_rooms))
-        .where(m.PartnerHotel.near_venue_id.in_(venue_ids))
-        .group_by(m.PartnerHotel.near_venue_id)
-    )
-    return {vid: int(total) for vid, total in rows}
+def _pool_rooms(db: Session, venues: list[m.Venue]) -> dict[str, int]:
+    venue_ids = [v.id for v in venues]
+    by_venue = {
+        vid: int(total)
+        for vid, total in db.execute(
+            select(m.PartnerHotel.near_venue_id, func.sum(m.PartnerHotel.total_rooms))
+            .where(m.PartnerHotel.near_venue_id.in_(venue_ids))
+            .group_by(m.PartnerHotel.near_venue_id)
+        )
+    }
+    region_keys = {v.region_key for v in venues}
+    by_region = {
+        rk: int(total)
+        for rk, total in db.execute(
+            select(m.PartnerHotel.region_key, func.sum(m.PartnerHotel.total_rooms))
+            .where(m.PartnerHotel.region_key.in_(region_keys))
+            .group_by(m.PartnerHotel.region_key)
+        )
+    }
+    return {v.id: by_venue.get(v.id) or by_region.get(v.region_key, 0) for v in venues}
 
 
 def _item(v: m.Venue, free: set[int], pool: int) -> dict:
@@ -87,7 +100,7 @@ def list_venues(
 
     ids = [v.id for v in venues]
     cal = _calendar_days(db, ids) if ids else {}
-    pool = _pool_rooms(db, ids) if ids else {}
+    pool = _pool_rooms(db, venues) if venues else {}
     # umumiy ko'rsatkichlar filtrga bog'liq emas (sarlavha qatori)
     return dict(
         total_regions=db.scalar(select(func.count(func.distinct(m.Venue.region_key)))),
@@ -105,9 +118,16 @@ def venue_detail(venue_id: str, db: Session = Depends(get_db)):
     cal = _calendar_days(db, [v.id])[v.id]
     hotels = list(db.scalars(
         select(m.PartnerHotel).where(m.PartnerHotel.near_venue_id == v.id).order_by(m.PartnerHotel.distance_km)))
+    if not hotels:
+        hotels = list(db.scalars(
+            select(m.PartnerHotel).where(m.PartnerHotel.region_key == v.region_key).order_by(m.PartnerHotel.distance_km)))
     # zaxira hamkorlar ichki ma'lumot: tashkilotchiga ko'rsatilmaydi
     addons = list(db.scalars(
         select(m.Addon).where(m.Addon.venue_id == v.id, m.Addon.is_backup == 0).order_by(m.Addon.id)))
+    if not addons:
+        region_vids = list(db.scalars(select(m.Venue.id).where(m.Venue.region_key == v.region_key)))
+        addons = list(db.scalars(
+            select(m.Addon).where(m.Addon.venue_id.in_(region_vids), m.Addon.is_backup == 0).order_by(m.Addon.id)))
     return dict(
         **_item(v, cal["free"], sum(h.total_rooms for h in hotels)),
         address=v.address, specs=json.loads(v.specs_json),

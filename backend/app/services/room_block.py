@@ -55,11 +55,21 @@ def compute(
         )
         held = {hid: int(h) for hid, h in rows}
 
-    hotels = db.scalars(
-        select(m.PartnerHotel)
-        .where(m.PartnerHotel.near_venue_id == venue_id)
-        .order_by(m.PartnerHotel.distance_km, m.PartnerHotel.id)
+    hotels = list(
+        db.scalars(
+            select(m.PartnerHotel)
+            .where(m.PartnerHotel.near_venue_id == venue_id)
+            .order_by(m.PartnerHotel.distance_km, m.PartnerHotel.id)
+        )
     )
+    if not hotels:
+        hotels = list(
+            db.scalars(
+                select(m.PartnerHotel)
+                .where(m.PartnerHotel.region_key == venue.region_key)
+                .order_by(m.PartnerHotel.distance_km, m.PartnerHotel.id)
+            )
+        )
     remaining, allocations, total = required_rooms, [], 0
     for h in hotels:
         if remaining == 0:

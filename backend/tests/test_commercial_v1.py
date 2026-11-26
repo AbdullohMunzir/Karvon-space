@@ -220,7 +220,7 @@ def test_pricing_rules_multi_day_hot_date_and_minimum_spend():
         },
     ).json()
     assert p3["breakdown"]["hall_cost"] == 0
-    assert p3["breakdown"]["room_block_cost"] == 170_000_000
+    assert p3["breakdown"]["room_block_cost"] == 124_000_000
 
 
 def test_inn_lookup_org_planner_limit_soft_hold_and_proposals_cfo_flow():

@@ -3,13 +3,16 @@
 Qoidalar:
 - approved: barcha faol (reassigned bo'lmagan) dispatch approved -> bron `approved`, kalendar `booked`;
   kamida bittasi approved -> `partial`; aks holda `pending`.
-- rejected:
-  1) Addon (expo_av / catering_transfer) bo'lsa -> `{source_addon_id}-backup` ga avtomatik o'tadi.
-  2) Mehmonxona (hotel) bo'lsa -> ayni maydon atrofidagi bo'sh xonali eng yaqin zaxira `PartnerHotel` ga
-     atomik `RoomHold` ko'chirilib avtomatik qayta yo'naltiriladi!
-  3) Zal rad etsa yoki zaxira topilmasa -> bron `rejected`, BARCHA sanalar va xonalar bo'shatiladi.
+- rejected (ko'p bosqichli zaxira zanjiri — barcha 7 rol uchun):
+  1) Zal (venue) -> ayni viloyatdagi bo'sh zaxira zalga kalendar atomik ko'chiriladi.
+  2) Mehmonxona (hotel) -> ayni viloyatdagi bo'sh xonali eng yaqin zaxira `PartnerHotel` ga atomik ko'chiriladi.
+  3) Addon (catering / transport / expo_av) -> ayni viloyatdagi keyingi ishlatilmagan zaxira hamkorga o'tadi.
+  4) Servis (volunteers / polygraphy) -> keyingi ishlatilmagan zaxira `ServicePartner` ga o'tadi.
+  5) Faqat o'sha rol bo'yicha boshqa bo'sh zaxira qolmagandagina bron `rejected`, BARCHA sanalar va xonalar bo'shatiladi.
 - Har bir qarorda `booking_events` audit tarixi va `notifications` yoziladi.
 """
+import json
+import re
 import threading
 
 from sqlalchemy import delete, func, select, update
@@ -51,13 +54,14 @@ def _build_backup_dispatch(
 ) -> m.BookingDispatch:
     """Rad etilgan asosiy hamkor o'rniga yangi zaxira dispatch yozuvini yaratadi."""
     nxt = max(dispatch_key(d) for d in dispatches) + 1
+    base_summary = re.sub(r"\s*\(Zaxira[^)]*\)\s*$", "", disp.payload_summary).strip()
     new_disp = m.BookingDispatch(
         id=f"DSP-{booking.id.rsplit('-', 1)[1]}-{nxt}",
         booking_id=booking.id,
         venue_id=target_venue_id,
         vendor_type=disp.vendor_type,
         vendor_name=vendor_name,
-        payload_summary=f"{disp.payload_summary} ({summary_suffix})",
+        payload_summary=f"{base_summary} ({summary_suffix})",
         amount=amount,
         telegram_chat_id=telegram_chat_id,
         status="pending",
@@ -68,6 +72,218 @@ def _build_backup_dispatch(
     )
     db.add(new_disp)
     return new_disp
+
+
+def _try_venue_backup(
+    db: Session,
+    booking: m.Booking,
+    disp: m.BookingDispatch,
+    dispatches: list[m.BookingDispatch],
+) -> tuple[m.BookingDispatch | None, list[dict]]:
+    """Rad etgan zal o'rniga ayni viloyatdagi bo'sh zaxira zalga kalendarni atomik ko'chiradi."""
+    old_venue_id = disp.venue_id or booking.venue_id
+    if not old_venue_id:
+        return None, []
+    old_venue = db.get(m.Venue, old_venue_id)
+    if old_venue is None:
+        return None, []
+
+    cal_rows = list(
+        db.scalars(
+            select(m.VenueCalendar).where(
+                m.VenueCalendar.booking_id == booking.id,
+                m.VenueCalendar.venue_id == old_venue_id,
+            )
+        )
+    )
+    if cal_rows:
+        dates = sorted({c.event_date for c in cal_rows})
+    elif booking.date_start:
+        dates, _ = calendar_svc.build_date_spans(
+            calendar_svc.parse_iso_date(booking.date_start), booking.duration_days, booking.setup_days
+        )
+    else:
+        return None, []
+
+    used_venues = {d.venue_id for d in dispatches if d.vendor_type == "venue" and d.venue_id}
+    all_cands = list(
+        db.scalars(
+            select(m.Venue)
+            .where(m.Venue.region_key == old_venue.region_key, m.Venue.id.not_in(used_venues))
+            .order_by(m.Venue.capacity.desc(), m.Venue.id)
+        )
+    )
+    if not all_cands:
+        return None, []
+
+    delegates = booking.delegates or 0
+    candidates = [c for c in all_cands if c.capacity >= delegates] + [c for c in all_cands if c.capacity < delegates]
+
+    chosen: m.Venue | None = None
+    for cand in candidates:
+        calendar_svc.ensure_venue_dates(db, cand.id, dates)
+        res = db.execute(
+            update(m.VenueCalendar)
+            .where(
+                m.VenueCalendar.venue_id == cand.id,
+                m.VenueCalendar.event_date.in_(dates),
+                m.VenueCalendar.status == "free",
+            )
+            .values(status="pending", booking_id=booking.id)
+        )
+        if res.rowcount == len(dates):
+            chosen = cand
+            break
+        if res.rowcount > 0:
+            db.execute(
+                update(m.VenueCalendar)
+                .where(
+                    m.VenueCalendar.venue_id == cand.id,
+                    m.VenueCalendar.event_date.in_(dates),
+                    m.VenueCalendar.booking_id == booking.id,
+                )
+                .values(status="free", booking_id=None)
+            )
+
+    if chosen is None:
+        return None, []
+
+    db.execute(
+        update(m.VenueCalendar)
+        .where(m.VenueCalendar.booking_id == booking.id, m.VenueCalendar.venue_id == old_venue_id)
+        .values(status="free", booking_id=None)
+    )
+    if not booking.is_route:
+        booking.venue_id = chosen.id
+        booking.space_id = None
+    elif booking.route_stops_json:
+        try:
+            stops = json.loads(booking.route_stops_json)
+            for s in stops:
+                if s.get("venue_id") == old_venue_id:
+                    s["venue_id"] = chosen.id
+                    s["venue_name"] = chosen.name
+            booking.route_stops_json = json.dumps(stops, ensure_ascii=False)
+        except Exception:
+            pass
+
+    days_int = [int(d[-2:]) for d in dates]
+    cal_evs = [
+        dict(type="calendar_updated", venue_id=old_venue_id, days=days_int, status="free"),
+        dict(type="calendar_updated", venue_id=chosen.id, days=days_int, status="pending"),
+    ]
+    new_disp = _build_backup_dispatch(
+        db,
+        booking,
+        disp,
+        dispatches,
+        target_venue_id=chosen.id,
+        vendor_name=chosen.name,
+        summary_suffix=f"Zaxira zal · {chosen.capacity} o‘rin",
+        amount=disp.amount if disp.fixed_price else chosen.price_per_day * booking.duration_days,
+        telegram_chat_id=chosen.telegram_chat_id,
+        fixed_price=disp.fixed_price,
+    )
+    return new_disp, cal_evs
+
+
+def _try_addon_backup(
+    db: Session,
+    booking: m.Booking,
+    disp: m.BookingDispatch,
+    dispatches: list[m.BookingDispatch],
+    target_venue_id: str | None,
+) -> m.BookingDispatch | None:
+    """Rad etgan addon hamkor o'rniga ayni viloyatdagi keyingi bo'sh zaxirani tanlaydi."""
+    if not target_venue_id:
+        return None
+    used_ids = {d.source_addon_id for d in dispatches if d.source_addon_id}
+    used_names = {d.vendor_name for d in dispatches if d.vendor_type == disp.vendor_type}
+
+    backup_addon: m.Addon | None = None
+    if disp.source_addon_id:
+        direct = db.get(m.Addon, f"{disp.source_addon_id}-backup")
+        if (
+            direct is not None
+            and direct.is_backup
+            and direct.id not in used_ids
+            and direct.provider_name not in used_names
+        ):
+            backup_addon = direct
+
+    if backup_addon is None:
+        venue = db.get(m.Venue, target_venue_id)
+        region_vids = (
+            list(db.scalars(select(m.Venue.id).where(m.Venue.region_key == venue.region_key)))
+            if venue is not None
+            else [target_venue_id]
+        )
+        cands = list(
+            db.scalars(
+                select(m.Addon)
+                .where(
+                    m.Addon.venue_id.in_(region_vids),
+                    m.Addon.vendor_type == disp.vendor_type,
+                    m.Addon.is_backup == 1,
+                )
+                .order_by(m.Addon.id)
+            )
+        )
+        for cand in cands:
+            if cand.id not in used_ids and cand.provider_name not in used_names:
+                backup_addon = cand
+                break
+
+    if backup_addon is None:
+        return None
+
+    return _build_backup_dispatch(
+        db,
+        booking,
+        disp,
+        dispatches,
+        target_venue_id=target_venue_id,
+        vendor_name=backup_addon.provider_name,
+        summary_suffix="Zaxira hamkor",
+        amount=disp.amount if disp.fixed_price else backup_addon.price_per_day * booking.duration_days,
+        telegram_chat_id=backup_addon.telegram_chat_id,
+        source_addon_id=backup_addon.id,
+        fixed_price=disp.fixed_price,
+    )
+
+
+def _try_service_backup(
+    db: Session,
+    booking: m.Booking,
+    disp: m.BookingDispatch,
+    dispatches: list[m.BookingDispatch],
+    target_venue_id: str | None,
+) -> m.BookingDispatch | None:
+    """Volontyorlar va poligrafiya uchun keyingi ishlatilmagan zaxira hamkorni tanlaydi."""
+    used_names = {d.vendor_name for d in dispatches if d.vendor_type == disp.vendor_type}
+    sp_backup = db.scalars(
+        select(m.ServicePartner)
+        .where(
+            m.ServicePartner.vendor_type == disp.vendor_type,
+            m.ServicePartner.is_active == 1,
+            m.ServicePartner.name.not_in(used_names),
+        )
+        .order_by(m.ServicePartner.id)
+    ).first()
+    if sp_backup is None:
+        return None
+    return _build_backup_dispatch(
+        db,
+        booking,
+        disp,
+        dispatches,
+        target_venue_id=target_venue_id,
+        vendor_name=sp_backup.name,
+        summary_suffix="Zaxira hamkor",
+        amount=disp.amount,
+        telegram_chat_id=sp_backup.telegram_chat_id,
+        fixed_price=1,
+    )
 
 
 def _try_hotel_backup(
@@ -104,6 +320,7 @@ def _try_hotel_backup(
         return None
 
     used_hotels = {d.source_hotel_id for d in dispatches if d.source_hotel_id}
+    target_venue = db.get(m.Venue, target_venue_id)
 
     candidates = list(
         db.scalars(
@@ -115,6 +332,17 @@ def _try_hotel_backup(
             .order_by(m.PartnerHotel.distance_km, m.PartnerHotel.id)
         )
     )
+    if not candidates and target_venue is not None:
+        candidates = list(
+            db.scalars(
+                select(m.PartnerHotel)
+                .where(
+                    m.PartnerHotel.region_key == target_venue.region_key,
+                    m.PartnerHotel.id.not_in(used_hotels),
+                )
+                .order_by(m.PartnerHotel.distance_km, m.PartnerHotel.id)
+            )
+        )
     if not candidates:
         return None
 
@@ -365,65 +593,18 @@ def _apply(
         evs.append(dict(type="booking_updated", booking_id=booking.id, status=booking.status))
     else:
         new_backup: m.BookingDispatch | None = None
+        extra_cal_evs: list[dict] = []
         target_venue_id = disp.venue_id or booking.venue_id
 
-        # 1) Addon, mehmonxona yoki respublika servis hamkorlari zaxirasi (Zal rad etsa bekor qilinadi)
-        if disp.vendor_type != "venue" and not disp.is_backup:
-            backup_addon = db.get(m.Addon, f"{disp.source_addon_id}-backup") if disp.source_addon_id else None
-            if (
-                backup_addon is None
-                and disp.source_addon_id is None
-                and disp.vendor_type == "expo_av"
-            ):
-                backup_addon = db.scalars(
-                    select(m.Addon)
-                    .where(
-                        m.Addon.venue_id == target_venue_id,
-                        m.Addon.vendor_type == "expo_av",
-                        m.Addon.is_backup == 1,
-                    )
-                    .order_by(m.Addon.id)
-                ).first()
-
-            if backup_addon is not None and backup_addon.is_backup and backup_addon.venue_id == target_venue_id:
-                new_backup = _build_backup_dispatch(
-                    db,
-                    booking,
-                    disp,
-                    dispatches,
-                    target_venue_id=target_venue_id,
-                    vendor_name=backup_addon.provider_name,
-                    summary_suffix="Zaxira hamkor",
-                    amount=disp.amount if disp.fixed_price else backup_addon.price_per_day * booking.duration_days,
-                    telegram_chat_id=backup_addon.telegram_chat_id,
-                    source_addon_id=backup_addon.id,
-                    fixed_price=disp.fixed_price,
-                )
-            elif disp.vendor_type == "hotel" and disp.source_hotel_id:
-                new_backup = _try_hotel_backup(db, booking, disp, dispatches)
-            elif disp.vendor_type in ("volunteers", "polygraphy"):
-                sp_backup = db.scalars(
-                    select(m.ServicePartner)
-                    .where(
-                        m.ServicePartner.vendor_type == disp.vendor_type,
-                        m.ServicePartner.is_active == 1,
-                        m.ServicePartner.name != disp.vendor_name,
-                    )
-                    .order_by(m.ServicePartner.id)
-                ).first()
-                if sp_backup is not None:
-                    new_backup = _build_backup_dispatch(
-                        db,
-                        booking,
-                        disp,
-                        dispatches,
-                        target_venue_id=target_venue_id,
-                        vendor_name=sp_backup.name,
-                        summary_suffix="Zaxira hamkor",
-                        amount=disp.amount,
-                        telegram_chat_id=sp_backup.telegram_chat_id,
-                        fixed_price=1,
-                    )
+        # Ko'p bosqichli zaxira zanjiri: barcha 7 rol uchun ketma-ket bo'sh hamkorga o'tadi
+        if disp.vendor_type == "venue":
+            new_backup, extra_cal_evs = _try_venue_backup(db, booking, disp, dispatches)
+        elif disp.vendor_type == "hotel" and disp.source_hotel_id:
+            new_backup = _try_hotel_backup(db, booking, disp, dispatches)
+        elif disp.vendor_type in ("volunteers", "polygraphy"):
+            new_backup = _try_service_backup(db, booking, disp, dispatches, target_venue_id)
+        else:
+            new_backup = _try_addon_backup(db, booking, disp, dispatches, target_venue_id)
 
         if new_backup is not None:
             disp.status, disp.reassigned_to_id = "reassigned", new_backup.id
@@ -448,7 +629,7 @@ def _apply(
                 body=f"{disp.vendor_name} band bo‘lgani uchun so‘rov {new_backup.vendor_name} ga yuborildi.",
                 tone="gold",
             )
-            evs += [
+            evs += extra_cal_evs + [
                 dict(
                     type="dispatch_updated",
                     booking_id=booking.id,
@@ -464,7 +645,7 @@ def _apply(
                 ),
                 dict(type="booking_updated", booking_id=booking.id, status=booking.status),
             ]
-            message = "Asosiy hamkor band, so‘rov avtomatik zaxira hamkorga yuborildi."
+            message = "Hamkor band, so‘rov avtomatik zaxira hamkorga yuborildi."
         else:
             disp.status = "rejected"
             booking.status = "rejected"
@@ -507,7 +688,7 @@ def _apply(
                     )
                 )
             message = (
-                "Zal rad etdi: bron bekor qilindi, sanalar va xonalar bo‘shatildi."
+                "Boshqa bo‘sh zaxira zal yo‘q: bron bekor qilindi, sanalar va xonalar bo‘shatildi."
                 if disp.vendor_type == "venue"
                 else "Zaxira hamkor yo‘q: bron bekor qilindi, sanalar va xonalar bo‘shatildi."
             )

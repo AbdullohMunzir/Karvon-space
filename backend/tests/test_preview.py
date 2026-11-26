@@ -54,14 +54,14 @@ def test_preview_reserves_nothing_publishes_nothing_and_burns_no_booking_number(
 
 def test_preview_reports_blockers_instead_of_failing(admin):
     admin.post("/api/bookings", json=DEMO)
-    full_280 = admin.post("/api/bookings/preview", json={**DRAFT, "start_day": 24, "room_block_override": 280}).json()["subtotal"]
-    r = admin.post("/api/bookings/preview", json={**DRAFT, "room_block_override": 280})   # xuddi shu sanalar + 280 xona
+    full_1200 = admin.post("/api/bookings/preview", json={**DRAFT, "start_day": 24, "room_block_override": 1200}).json()["subtotal"]
+    r = admin.post("/api/bookings/preview", json={**DRAFT, "room_block_override": 1200})   # xuddi shu sanalar + 1200 xona
     d = r.json()
     assert r.status_code == 200 and d["can_submit"] is False and d["blockers"][0] == "15-dekabr sanasi band. Boshqa sana tanlang."
-    # shu sanalarda mehmonxona xonalari ham band (birinchi bron ushlab turibdi): ikkinchi to'siq va kichikroq smeta
+    # shu sanalarda mehmonxona xonalari ham band (birinchi bron 180 xonani ushlab turibdi: 1360-180=1180 -> 20 yetishmaydi)
     assert any("ta xona yetishmaydi" in b for b in d["blockers"]) and d["room_block"]["shortage"] == 20
-    assert 0 < d["subtotal"] < full_280                                                   # narx baribir ko'rsatiladi (mavjud xonalar bo'yicha)
-    rooms = admin.post("/api/bookings/preview", json={**DRAFT, "start_day": 24, "room_block_override": 500, "expo_config": None}).json()
+    assert 0 < d["subtotal"] < full_1200                                                  # narx baribir ko'rsatiladi (mavjud xonalar bo'yicha)
+    rooms = admin.post("/api/bookings/preview", json={**DRAFT, "start_day": 24, "room_block_override": 1420, "expo_config": None}).json()
     assert rooms["can_submit"] is False and any("ta xona yetishmaydi" in b for b in rooms["blockers"]) and rooms["room_block"]["shortage"] == 60
     expo = admin.post("/api/bookings/preview", json={**DRAFT, "start_day": 24, "room_block_override": None,
                                                      "expo_config": {"std_booths_3x3": 200, "vip_booths_6x3": 0, "setup_days": 1}}).json()

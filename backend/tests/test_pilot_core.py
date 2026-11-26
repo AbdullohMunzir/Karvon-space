@@ -205,7 +205,7 @@ def test_admin_venue_hotel_addon_crud_invite_and_sla_expiry():
     admin = as_user(1, "admin")
     org = as_user(2, "organizer")
 
-    assert admin.get("/api/admin/overview").json()["total_venues"] == 3
+    assert admin.get("/api/admin/overview").json()["total_venues"] == 24
 
     rv = admin.post(
         "/api/admin/venues",

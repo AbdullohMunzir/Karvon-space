@@ -155,8 +155,20 @@ def load(db, data: dict) -> None:
     for sp_id, vtype, sp_name in (
         ("sp-volunteers-uz", "volunteers", "Karvon Volunteers Agency (Volontyorlar markazi)"),
         ("sp-volunteers-uz-backup", "volunteers", "Tadbir Staff Volunteers Reserve (Zaxira)"),
+        ("sp-volunteers-uz-backup-2", "volunteers", "O‘zbekiston Yoshlar Event Volontyorlari (Zaxira)"),
+        ("sp-volunteers-uz-backup-3", "volunteers", "Silk Road Forum Hostesses & Guides (Zaxira)"),
+        ("sp-volunteers-uz-backup-4", "volunteers", "Tashkent International Event Crew (Zaxira)"),
+        ("sp-volunteers-uz-backup-5", "volunteers", "Samarkand Multilingual Protocol Team (Zaxira)"),
+        ("sp-volunteers-uz-backup-6", "volunteers", "Vodiy Student Volunteers Union (Zaxira)"),
+        ("sp-volunteers-uz-backup-7", "volunteers", "ProEvent Registration & Guest Staff (Zaxira)"),
         ("sp-polygraphy-uz", "polygraphy", "Karvon Print & Polygraphy Studio"),
         ("sp-polygraphy-uz-backup", "polygraphy", "Navro‘z Print & Promo House (Zaxira)"),
+        ("sp-polygraphy-uz-backup-2", "polygraphy", "Sharq Publishing & Event Print (Zaxira)"),
+        ("sp-polygraphy-uz-backup-3", "polygraphy", "Tashkent Express Badge & Banner (Zaxira)"),
+        ("sp-polygraphy-uz-backup-4", "polygraphy", "Registon Design & Print Press (Zaxira)"),
+        ("sp-polygraphy-uz-backup-5", "polygraphy", "Vodiy Reklama & Poligrafiya Markazi (Zaxira)"),
+        ("sp-polygraphy-uz-backup-6", "polygraphy", "MegaPrint Expo & Roll-Up Factory (Zaxira)"),
+        ("sp-polygraphy-uz-backup-7", "polygraphy", "Silk Road Corporate Merch & Print (Zaxira)"),
     ):
         db.add(m.ServicePartner(id=sp_id, vendor_type=vtype, name=sp_name, city="Respublika bo‘ylab", is_active=1, data_source="demo"))
 

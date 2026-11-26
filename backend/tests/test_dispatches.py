@@ -187,15 +187,21 @@ def test_seeded_pending_booking_flows(client):
     new_t = next(d for d in r["booking"]["dispatches"] if d["id"] == "DSP-841-5")
     assert "Zaxira" in new_t["vendor_name"] and new_t["is_backup"] is True
 
-    # Seeddagi mehmonxona (ph-sam-0) rad etilsa ham zaxira mehmonxonaga (ph-sam-1) o'tadi
-    r_h = decide(client, "DSP-841-2", "rejected").json()
-    assert r_h["booking"]["status"] == "partial" and r_h["reassigned_dispatch_id"] == "DSP-841-6"
-    new_h = next(d for d in r_h["booking"]["dispatches"] if d["id"] == "DSP-841-6")
-    assert new_h["vendor_name"] == "Savitsky Plaza Partner Hotel" and new_h["is_backup"] is True
+    # Seeddagi mehmonxona (ph-sam-0) rad etilsa 7 ta zaxira mehmonxona bo'ylab ketma-ket o'tadi
+    cur_id = "DSP-841-2"
+    seen_hotels: list[str] = ["Samarkand Regency Amir Temur (Asosiy)"]
+    for step in range(7):
+        r_h = decide(client, cur_id, "rejected").json()
+        assert r_h["booking"]["status"] == "partial" and r_h["reassigned_dispatch_id"] is not None, step
+        cur_id = r_h["reassigned_dispatch_id"]
+        new_h = next(d for d in r_h["booking"]["dispatches"] if d["id"] == cur_id)
+        assert new_h["is_backup"] is True and new_h["vendor_name"] not in seen_hotels
+        seen_hotels.append(new_h["vendor_name"])
+    assert len(seen_hotels) == 8 and seen_hotels[1] == "Silk Road by Minyoun"
 
-    # Zaxira mehmonxona ham rad etsa, bron bekor qilinadi va sana/xonalar bo'shatiladi
-    r2 = decide(client, "DSP-841-6", "rejected").json()
-    assert r2["booking"]["status"] == "rejected"
+    # Faqat 8-chi (oxirgi) mehmonxona ham rad etgandagina bron bekor qilinadi va sana/xonalar bo'shatiladi
+    r_last = decide(client, cur_id, "rejected").json()
+    assert r_last["booking"]["status"] == "rejected" and r_last["reassigned_dispatch_id"] is None
     with SessionLocal() as db:
         assert db.scalar(select(m.VenueCalendar.status).where(m.VenueCalendar.venue_id == "v-sam-1",
                          m.VenueCalendar.event_date == "2026-12-12")) == "free"
@@ -260,14 +266,17 @@ def test_listener_failure_does_not_break_flow(client):
 
 
 def test_all_seeded_non_venue_roles_fallback_and_second_reject_cancels():
+    """Uchala viloyat (Toshkent, Samarqand, Farg'ona) va barcha 7 rol bo'yicha 8-bosqichli zaxira zanjiri."""
     reset_and_seed()
     c = TestClient(app)
+
+    # 1) Farg'ona: BARCHA 7 ta rol (jumladan ZAL!) 7 martagacha ketma-ket rad etilsa ham bron bekor BO'LMAYDI
     b = new_booking(
         c,
         venue_id="v-far-1",
         start_day=20,
         duration_days=1,
-        room_block_override=100,
+        room_block_override=80,
         addon_ids=["a-far-catering", "a-far-travel"],
         expo_config={"std_booths_3x3": 10, "vip_booths_6x3": 0, "setup_days": 0},
         volunteers_config={"count": 10},
@@ -276,40 +285,52 @@ def test_all_seeded_non_venue_roles_fallback_and_second_reject_cancels():
     by_type = {d["vendor_type"]: d for d in b["dispatches"]}
     assert set(by_type) == {"venue", "hotel", "expo_av", "catering", "transport", "volunteers", "polygraphy"}
 
-    backup_ids: list[str] = []
-    for role, expected_backup in (
-        ("hotel", "Asia Fergana Partner Hotel"),
-        ("expo_av", "Farg‘ona ProAV Reserve (Zaxira)"),
-        ("catering", "Marg‘ilon Milliy Taomlar Keytering (Zaxira)"),
-        ("transport", "Farg‘ona Express Logistics (Zaxira)"),
-        ("volunteers", "Tadbir Staff Volunteers Reserve (Zaxira)"),
-        ("polygraphy", "Navro‘z Print & Promo House (Zaxira)"),
-    ):
-        res = decide(c, by_type[role]["id"], "rejected").json()
-        assert res["booking"]["status"] == "pending"
-        new_id = res["reassigned_dispatch_id"]
-        assert new_id is not None
-        new_disp = next(d for d in res["booking"]["dispatches"] if d["id"] == new_id)
-        assert new_disp["vendor_name"] == expected_backup and new_disp["is_backup"] is True
-        backup_ids.append(new_id)
+    final_ids: list[str] = []
+    for role in ("venue", "hotel", "expo_av", "catering", "transport", "volunteers", "polygraphy"):
+        cur_id = by_type[role]["id"]
+        seen = {by_type[role]["vendor_name"]}
+        # Ketma-ket 7 marta rad etamiz — har safar yangi zaxiraga o'tadi, bron bekor qilinmaydi!
+        for hop in range(7):
+            res = decide(c, cur_id, "rejected").json()
+            assert res["booking"]["status"] == "pending", (role, hop, res["message"])
+            new_id = res["reassigned_dispatch_id"]
+            assert new_id is not None, (role, hop)
+            new_disp = next(d for d in res["booking"]["dispatches"] if d["id"] == new_id)
+            assert new_disp["is_backup"] is True and new_disp["vendor_name"] not in seen, (role, hop, new_disp)
+            seen.add(new_disp["vendor_name"])
+            cur_id = new_id
+        assert len(seen) == 8, (role, seen)
+        final_ids.append(cur_id)
 
-    decide(c, by_type["venue"]["id"], "approved")
-    for bid in backup_ids[:-1]:
+    # 8-chi hamkorlar tasdiqlasa bron to'liq tasdiqlanadi
+    for bid in final_ids[:-1]:
         assert decide(c, bid, "approved").json()["booking"]["status"] == "partial"
-    assert decide(c, backup_ids[-1], "approved").json()["booking"]["status"] == "approved"
+    assert decide(c, final_ids[-1], "approved").json()["booking"]["status"] == "approved"
 
-    # Endi ikkinchi marta zaxira rad etilsa (masalan volontyorlar zaxirasi) bron bekor qilinadi
-    b2 = new_booking(
-        c,
-        venue_id="v-tsh-1",
-        start_day=22,
-        duration_days=1,
-        room_block_override=None,
-        addon_ids=[],
-        expo_config=None,
-        volunteers_config={"count": 6},
-    )
-    vol_disp = next(d for d in b2["dispatches"] if d["vendor_type"] == "volunteers")
-    re1 = decide(c, vol_disp["id"], "rejected").json()
-    re2 = decide(c, re1["reassigned_dispatch_id"], "rejected").json()
-    assert re2["booking"]["status"] == "rejected" and re2["reassigned_dispatch_id"] is None
+    # 2) Toshkent va Samarqand: har birida barcha 7 rol kamida 7 marta rad etilganda ham tirik qoladi
+    for vid, cat_id, tr_id, sday in (
+        ("v-tsh-1", "a-tsh1-catering", "a-tsh1-travel", 22),
+        ("v-sam-1", "a-sam-catering", "a-sam-travel", 24),
+    ):
+        bx = new_booking(
+            c,
+            venue_id=vid,
+            start_day=sday,
+            duration_days=1,
+            room_block_override=80,
+            addon_ids=[cat_id, tr_id],
+            expo_config={"std_booths_3x3": 8, "vip_booths_6x3": 0, "setup_days": 0},
+            volunteers_config={"count": 6},
+            polygraphy_config={"banner_count": 1, "rollup_count": 2, "delegate_pack_count": 50},
+        )
+        bt = {d["vendor_type"]: d for d in bx["dispatches"]}
+        for role in ("venue", "hotel", "expo_av", "catering", "transport", "volunteers", "polygraphy"):
+            cur_id = bt[role]["id"]
+            for hop in range(7):
+                rx = decide(c, cur_id, "rejected").json()
+                assert rx["booking"]["status"] == "pending" and rx["reassigned_dispatch_id"] is not None, (vid, role, hop)
+                cur_id = rx["reassigned_dispatch_id"]
+        # Faqat 8-chi (oxirgi) hamkor rad etsagina bron bekor bo'ladi
+        last_venue = next(d for d in booking(c, bx["id"])["dispatches"] if d["vendor_type"] == "venue" and d["status"] == "pending")
+        cancelled = decide(c, last_venue["id"], "rejected").json()
+        assert cancelled["booking"]["status"] == "rejected" and cancelled["reassigned_dispatch_id"] is None

@@ -93,7 +93,7 @@ describe("Telegram Bot (Live) bo'limi", () => {
     const cateringChat = screen.getByRole("article", { name: "Vodiy Keytering Servis Telegram" });
 
     await userEvent.click(within(venueChat).getByRole("button", { name: /Band \(Rad etish\)/ }));
-    await waitFor(() => expect(within(venueChat).getByText(/Zal rad etdi — tanlangan sana bandligi sababli/i)).toBeInTheDocument());
+    await waitFor(() => expect(within(venueChat).getByText(/Boshqa bo‘sh zaxira zal qolmagani uchun/i)).toBeInTheDocument());
     expect(screen.getByText("Zaxira")).toBeInTheDocument();
     expect(within(cateringChat).queryByRole("button", { name: "Tasdiqlash" })).not.toBeInTheDocument();
     expect(within(cateringChat).getByText(/Bron #KRV-2026-842 bekor qilindi/)).toBeInTheDocument();

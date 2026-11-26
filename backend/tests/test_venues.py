@@ -32,8 +32,8 @@ def client():
 
 def test_list_all_and_totals(client):
     r = client.get("/api/venues").json()
-    assert (r["total_regions"], r["total_venues"], r["total_rooms"]) == (3, 3, 1540)
-    assert len(r["items"]) == 3
+    assert (r["total_regions"], r["total_venues"], r["total_rooms"]) == (3, 24, 4725)
+    assert len(r["items"]) == 24
 
 
 def test_next_free_day_matches_prototype(client):
@@ -43,8 +43,8 @@ def test_next_free_day_matches_prototype(client):
 
 def test_region_filter(client):
     items = client.get("/api/venues", params={"region": "fargona"}).json()["items"]
-    assert [i["id"] for i in items] == ["v-far-1"]
-    assert items[0]["city_pool_rooms"] == 440
+    assert len(items) == 8 and items[0]["id"] == "v-far-1"
+    assert items[0]["city_pool_rooms"] == 1360
 
 
 def test_min_cap_filter(client):
@@ -87,8 +87,8 @@ def test_detail_far1(client):
     d = r.json()
     assert d["booked_days"] == [] and d["pending_days"] == []
     assert d["featured"] is True
-    assert [h["total_rooms"] for h in d["partner_hotels"]] == [220, 220]
-    assert [h["distance_km"] for h in d["partner_hotels"]] == [0.0, 1.4]
+    assert [h["total_rooms"] for h in d["partner_hotels"]] == [220, 220, 180, 140, 160, 120, 130, 190]
+    assert [h["distance_km"] for h in d["partner_hotels"]] == [0.0, 1.4, 1.8, 2.2, 2.6, 3.0, 3.5, 3.9]
     assert len(d["addons"]) == 2  # 1 ta keytering + 1 ta transport; zaxira xizmatlar chiqmaydi
     assert d["price_per_day"] == 18_500_000 and d["data_source"] == "demo"
 

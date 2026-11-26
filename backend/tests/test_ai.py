@@ -62,7 +62,7 @@ def test_document_demo_sentence(client):
      dict(std_booths_3x3=20, vip_booths_6x3=4, rooms_needed=100, delegates=500)),   # "mehmonxona" ishtirokchi emas
     ("CAEx Toshkent 500 delegat, 15 dekabr, 3 kun, 35 ta stend, tarjima",
      dict(regions=["toshkent_city"], preferred_venue_id="v-tsh-1", start_day=15, duration_days=3, std_booths_3x3=35, needs_translation=True)),
-    ("Tashkent City Hilton, 150 people", dict(preferred_venue_id=None, delegates=150)),
+    ("Tashkent City Hilton, 150 people", dict(preferred_venue_id="v-tsh-5", delegates=150)),
     ("dekabrning 20 kuni Namanganda 3 kunlik forum", dict(regions=["namangan"], start_day=20, duration_days=3)),
 ])
 def test_fallback_multilingual(client, text, want):
