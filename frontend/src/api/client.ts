@@ -1,4 +1,5 @@
-export const API_URL: string = (import.meta.env.VITE_API_URL ?? "http://localhost:8000").replace(/\/$/, "");
+const DEFAULT_API = import.meta.env.DEV ? "http://localhost:8000" : "";
+export const API_URL: string = (import.meta.env.VITE_API_URL ?? DEFAULT_API).replace(/\/$/, "");
 
 export class ApiError extends Error {
   constructor(public status: number, public code: string, message: string) {
